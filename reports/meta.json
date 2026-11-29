@@ -1,0 +1,61 @@
+{
+ "generated": "2026-11-29",
+ "prices_last": "2026-11-27",
+ "first_rebalance": "2003-01-31",
+ "last_rebalance": "2026-10-30",
+ "holdout_start": "2019-01-01",
+ "n_stocks": 167,
+ "n_rebalances": 286,
+ "universe": "stocks",
+ "flagship_book": "robust_mv",
+ "curvecast_sha": "dee35c957af9e5892cef66354863bc2dd5adfd7f",
+ "pairtrade_sha": "c745959de2f7c5a62c3b3cc0b78d20b1320250c2",
+ "pbo_book": {
+  "pbo": 0.2748251748251748,
+  "n_splits": 12870,
+  "is_sharpe_best": 1.3382902961122625,
+  "oos_sharpe_best": 1.1799129895315827
+ },
+ "pbo_profiles": {
+  "pbo": 0.8148407148407149,
+  "n_splits": 12870,
+  "is_sharpe_best": 1.3650313261678102,
+  "oos_sharpe_best": 1.150187462633283
+ },
+ "rulebook": {
+  "all": {
+   "trades": 1958,
+   "win_rate": 0.4034729315628192,
+   "mean": 0.16978201124630724,
+   "median": -0.07746117297227456,
+   "profit_factor": 2.881473744618507
+  },
+  "pre_2019": {
+   "trades": 797,
+   "win_rate": 0.4002509410288582,
+   "mean": 0.22747744691711871,
+   "median": -0.0751748251748251,
+   "profit_factor": 3.5222627528470363
+  },
+  "since_2019": {
+   "trades": 1161,
+   "win_rate": 0.40568475452196384,
+   "mean": 0.13017541156531087,
+   "median": -0.07792211655123082,
+   "profit_factor": 2.4420057851667556
+  },
+  "in_book": {
+   "trades": 357,
+   "win_rate": 0.4257703081232493,
+   "mean": 0.21307687309467552,
+   "median": -0.04811715481171552,
+   "profit_factor": 3.4157369177487715
+  },
+  "drivers_now": {
+   "AI server spending": 0,
+   "Bitcoin": 0,
+   "AI power demand": 0,
+   "Flash-memory prices": 0
+  }
+ }
+}

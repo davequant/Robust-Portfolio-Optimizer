@@ -1,0 +1,3 @@
+# Used by Streamlit Community Cloud: installs the package and the app runtime.
+-e .
+streamlit>=1.46

@@ -1,0 +1,169 @@
+ticker,sector,symbol,name
+AAPL,Other,AAPL,Apple Inc.
+ABNB,Other,ABNB,"Airbnb, Inc."
+ACAD,Biotech,ACAD,ACADIA Pharmaceuticals Inc.
+ACM,Other,ACM,AECOM
+ADM,Other,ADM,Archer-Daniels-Midland Company
+ADP,Other,ADP,"Automatic Data Processing, Inc."
+ADT,Other,ADT,ADT Inc.
+ALKS,Other,ALKS,Alkermes plc
+ALLE,Other,ALLE,Allegion plc
+ALNY,Biotech,ALNY,"Alnylam Pharmaceuticals, Inc."
+ALT,Biotech,ALT,ALT
+AMD,AI server spending,AMD,"Advanced Micro Devices, Inc."
+AMGN,Other,AMGN,Amgen Inc.
+AMRC,Other,AMRC,AMRC
+ANET,AI server spending,ANET,"Arista Networks, Inc."
+APLD,Bitcoin,APLD,Applied Digital Corporation
+APLS,Biotech,APLS,APLS
+APPS,Other,APPS,"Digital Turbine, Inc."
+APTV,Other,APTV,Aptiv PLC
+ARCT,Other,ARCT,ARCT
+ARWR,Biotech,ARWR,"Arrowhead Pharmaceuticals, Inc."
+ASAN,Other,ASAN,"Asana, Inc."
+AVGO,AI server spending,AVGO,Broadcom Inc.
+AXSM,Biotech,AXSM,"Axsome Therapeutics, Inc."
+BALL,Other,BALL,Ball Corporation
+BCRX,Biotech,BCRX,"BioCryst Pharmaceuticals, Inc."
+BDX,Other,BDX,"Becton, Dickinson and Company"
+BEAM,Biotech,BEAM,Beam Therapeutics Inc.
+BEN,Other,BEN,"Franklin Templeton, Inc."
+BIIB,Biotech,BIIB,Biogen Inc.
+BILL,Other,BILL,"BILL Holdings, Inc."
+BJ,Other,BJ,"BJ's Wholesale Club Holdings, Inc."
+BMBL,Other,BMBL,Bumble Inc.
+BMRN,Biotech,BMRN,BioMarin Pharmaceutical Inc.
+BNTX,Biotech,BNTX,BNTX
+BRBR,Other,BRBR,"BellRing Brands, Inc."
+BRZE,Other,BRZE,"Braze, Inc."
+CAH,Other,CAH,"Cardinal Health, Inc."
+CAPR,Biotech,CAPR,"Capricor Therapeutics, Inc."
+CBOE,Other,CBOE,"Cboe Global Markets, Inc."
+CDNA,Biotech,CDNA,"CareDx, Inc."
+CDNS,AI server spending,CDNS,"Cadence Design Systems, Inc."
+CEG,AI power demand,CEG,Constellation Energy Corporation
+CHPT,Other,CHPT,"ChargePoint Holdings, Inc."
+CHTR,Other,CHTR,"Charter Communications, Inc."
+CIFR,Bitcoin,CIFR,Cipher Digital Inc.
+CLS,AI server spending,CLS,"Celestica, Inc."
+CLSK,Bitcoin,CLSK,"CleanSpark, Inc."
+COHR,AI server spending,COHR,Coherent Corp.
+COIN,Bitcoin,COIN,"Coinbase Global, Inc."
+CORZ,Bitcoin,CORZ,"Core Scientific, Inc."
+COST,Other,COST,Costco Wholesale Corporation
+CPT,Other,CPT,CPT
+CRDO,AI server spending,CRDO,Credo Technology Group Holding Ltd
+CRL,Other,CRL,"Charles River Laboratories International, Inc."
+CRSP,Biotech,CRSP,CRISPR Therapeutics AG
+CSCO,AI server spending,CSCO,"Cisco Systems, Inc."
+CSTL,Other,CSTL,CSTL
+CSX,Other,CSX,CSX Corporation
+CVS,Other,CVS,CVS Health Corporation
+CYTK,Other,CYTK,"Cytokinetics, Incorporated"
+DAL,Other,DAL,"Delta Air Lines, Inc."
+DELL,AI server spending,DELL,Dell Technologies Inc.
+DUK,AI power demand,DUK,Duke Energy Corporation (Holding Company)
+EBAY,Other,EBAY,eBay Inc.
+EGY,Other,EGY,"VAALCO Energy, Inc."
+ENTG,AI server spending,ENTG,"Entegris, Inc."
+EQT,AI power demand,EQT,EQT Corporation
+ESNT,Other,ESNT,ESNT
+ETN,AI power demand,ETN,"Eaton Corporation, PLC"
+EW,Other,EW,Edwards Lifesciences Corporation
+EXEL,Biotech,EXEL,"Exelixis, Inc."
+FLEX,AI server spending,FLEX,Flex Ltd.
+FLGT,Other,FLGT,FLGT
+FLNA,Other,FLNA,FLNA
+GD,Other,GD,General Dynamics Corporation
+GEO,Other,GEO,Geo Group Inc (The) REIT
+GERN,Biotech,GERN,GERN
+GILD,Other,GILD,"Gilead Sciences, Inc."
+GM,Other,GM,General Motors Company
+GNRC,AI power demand,GNRC,Generac Holdings Inc.
+HALO,Biotech,HALO,"Halozyme Therapeutics, Inc."
+HIVE,Bitcoin,HIVE,HIVE
+HLT,Other,HLT,Hilton Worldwide Holdings Inc.
+HON,Other,HON,Honeywell International Inc.
+HOOD,Bitcoin,HOOD,"Robinhood Markets, Inc."
+HPE,AI server spending,HPE,Hewlett Packard Enterprise Company
+HQY,Other,HQY,HQY
+HUN,Other,HUN,Huntsman Corporation
+HUT,Bitcoin,HUT,Hut 8 Corp.
+IMVT,Biotech,IMVT,"Immunovant, Inc."
+INCY,Biotech,INCY,Incyte Corporation
+INSM,Biotech,INSM,Insmed Incorporated
+IONS,Biotech,IONS,"Ionis Pharmaceuticals, Inc."
+IOVA,Biotech,IOVA,"Iovance Biotherapeutics, Inc."
+IREN,Bitcoin,IREN,IREN Limited
+ITRI,Other,ITRI,ITRI
+KEEL,Bitcoin,KEEL,KEEL
+KEY,Other,KEY,KeyCorp
+KEYS,AI server spending,KEYS,Keysight Technologies Inc.
+KO,Other,KO,Coca-Cola Company (The)
+KRYS,Biotech,KRYS,KRYS
+LEGN,Biotech,LEGN,LEGN
+LEN,Other,LEN,Lennar Corporation
+LITE,AI server spending,LITE,Lumentum Holdings Inc.
+LRN,Other,LRN,"Stride, Inc."
+LSCC,AI server spending,LSCC,Lattice Semiconductor Corporation
+MAR,Other,MAR,Marriott International
+MARA,Bitcoin,MARA,"MARA Holdings, Inc."
+MDGL,Biotech,MDGL,MDGL
+META,Other,META,"Meta Platforms, Inc."
+MOS,Other,MOS,Mosaic Company (The)
+MRNA,Biotech,MRNA,"Moderna, Inc."
+MSTR,Bitcoin,MSTR,Strategy Inc
+MU,Flash-memory prices,MU,"Micron Technology, Inc."
+NBIX,Biotech,NBIX,"Neurocrine Biosciences, Inc."
+NEE,AI power demand,NEE,"NextEra Energy, Inc."
+NKTR,Biotech,NKTR,Nektar Therapeutics
+NTAP,Flash-memory prices,NTAP,"NetApp, Inc."
+NTLA,Biotech,NTLA,"Intellia Therapeutics, Inc."
+NTNX,AI server spending,NTNX,"Nutanix, Inc."
+NVAX,Biotech,NVAX,"Novavax, Inc."
+NVDA,AI server spending,NVDA,NVIDIA Corporation
+ONTO,AI server spending,ONTO,Onto Innovation Inc.
+ORCL,AI server spending,ORCL,Oracle Corporation
+ORLY,Other,ORLY,"O'Reilly Automotive, Inc."
+P,Flash-memory prices,P,"Everpure, Inc."
+PG,Other,PG,Procter & Gamble Company (The)
+PGNY,Other,PGNY,"Progyny, Inc."
+PRAX,Biotech,PRAX,PRAX
+PTC,Other,PTC,PTC Inc.
+PTCT,Biotech,PTCT,"PTC Therapeutics, Inc."
+PYPL,Bitcoin,PYPL,"PayPal Holdings, Inc."
+QCOM,AI server spending,QCOM,QUALCOMM Incorporated
+RARE,Biotech,RARE,Ultragenyx Pharmaceutical Inc.
+RCKT,Biotech,RCKT,RCKT
+REGN,Biotech,REGN,REGN
+RIOT,Bitcoin,RIOT,"Riot Platforms, Inc."
+RMBS,AI server spending,RMBS,"Rambus, Inc."
+RPRX,Other,RPRX,Royalty Pharma plc
+RSG,Other,RSG,"Republic Services, Inc."
+SCHW,Other,SCHW,Charles Schwab Corporation (The)
+SGRY,Other,SGRY,"Surgery Partners, Inc."
+SLS,Biotech,SLS,"SELLAS Life Sciences Group, Inc."
+SMCI,AI server spending,SMCI,"Super Micro Computer, Inc."
+SMMT,Biotech,SMMT,Summit Therapeutics Inc.
+SNDK,Flash-memory prices,SNDK,Sandisk Corporation
+SNPS,AI server spending,SNPS,"Synopsys, Inc."
+SRPT,Biotech,SRPT,"Sarepta Therapeutics, Inc."
+STX,Flash-memory prices,STX,Seagate Technology Holdings PLC
+TEL,AI server spending,TEL,TE Connectivity plc
+TGTX,Biotech,TGTX,"TG Therapeutics, Inc."
+TSCO,Other,TSCO,Tractor Supply Company
+VKTX,Biotech,VKTX,"Viking Therapeutics, Inc."
+VLO,Other,VLO,Valero Energy Corporation
+VLTO,Other,VLTO,Veralto Corp
+VRNS,Other,VRNS,"Varonis Systems, Inc."
+VRT,AI power demand,VRT,"Vertiv Holdings, LLC"
+VRTX,Biotech,VRTX,Vertex Pharmaceuticals Incorporated
+VTRS,Other,VTRS,Viatris Inc.
+WDAY,Other,WDAY,"Workday, Inc."
+WDC,Flash-memory prices,WDC,Western Digital Corporation
+WMB,AI power demand,WMB,"Williams Companies, Inc. (The)"
+WULF,Bitcoin,WULF,TeraWulf Inc.
+WWW,Other,WWW,"Wolverine World Wide, Inc."
+XERS,Biotech,XERS,"Xeris Biopharma Holdings, Inc."
+XYZ,Bitcoin,XYZ,"Block, Inc."
+ZIM,Other,ZIM,ZIM Integrated Shipping Services Ltd.

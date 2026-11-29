@@ -1,0 +1,120 @@
+# Robust Portfolio Optimizer: every research setting lives here.
+# All settings below were declared BEFORE the first backtest was run and are never tuned
+# on results. The holdout (2019 onward) is reported separately and was not looked at
+# while choosing anything in this file.
+
+[paths]
+data_dir = "data"
+reports_dir = "reports"
+
+[data]
+start = "1999-01-01"
+universe = "stocks"            # configs/universe_<name>.csv (ticker, sector, symbol)
+etfs = ["SPY", "IEF", "SHY"]   # market proxy, Treasury sleeve, short Treasury
+fred = { bill = "DTB3" }       # 3-month T-bill (cash and financing)
+cboe = ["VIX", "VIX3M", "VIX9D"]
+
+# Rulebook v2 and the driver map from the Portfolio Engine project (Rulebook_v2_and_Drivers.md).
+# Thresholds are the rulebook's own, unchanged. Signals are checked at the close and traded at
+# the next close, like every other rule in the study.
+[rulebook]
+drivers_file = "drivers_map.csv"
+bitcoin_symbol = "BTC-USD"
+slots = 5                      # positions at full size (the forward log's five slots)
+min_dollar_volume = 5e6        # U1: 50-day average dollar volume
+min_history = 120              # U3
+panic_drawdown = -0.12         # S1: S&P 500 below its 52-week high within the last 60 sessions
+panic_window = 60
+stock_drawdown = -0.30         # S1/S2: stock below its own high within 40 sessions
+stock_window = 40
+power_day_return = 0.10        # S3
+power_day_volume = 2.0
+new_high_gap = 40              # S4: first 52-week closing high in 40 sessions
+new_high_volume = 1.5
+crowd_window = 20              # F3
+crowd_peers = 2
+stop_loss = -0.15              # X1
+trend_giveback = -0.25         # X2
+climax = 1.0                   # X3: close 100% or more above the 200-day average
+driver_sma = 50
+
+# Forecasts from the sibling projects, read from their public repositories at a pinned
+# commit so the study is reproducible. Both files are walk-forward out-of-sample outputs.
+[siblings]
+curvecast_repo = "davequant/Yield-Curve-Deconstruction-and-Bond-Return-Forecaster"
+curvecast_sha = "dee35c957af9e5892cef66354863bc2dd5adfd7f"
+curvecast_model = "combo"      # equal-weight forecast combination (its best average OOS R2)
+curvecast_maturity = 7         # 7-year zero, matched to IEF (duration ~7.2)
+ief_duration = 7.2
+pairtrade_repo = "davequant/Cointegrated-Pairs-Trading-Engine"
+pairtrade_sha = "c745959de2f7c5a62c3b3cc0b78d20b1320250c2"
+pairtrade_file = "etf_kalman"  # the only sleeve that beat its random-pair placebo (p = 0.00)
+pairtrade_cost_bps = 3.0       # PairTrade's ETF base cost per leg per side
+pairtrade_borrow_bps = 50.0
+pairtrade_full_slots = 120     # 20 pairs x 6 overlapping portfolios
+
+[backtest]
+start = "2003-01-01"           # first rebalance (needs 3 years of history for the estimators)
+holdout_start = "2019-01-01"   # frozen holdout, reported separately
+rebalance = "ME"               # month-end signal
+delay = 1                      # signal at the month-end close, trade at the next close
+lookback = 252                 # one year of daily returns for covariances
+min_history = 504              # a stock needs two years of prices to be eligible
+max_weight = 0.03              # per-stock cap inside the stock book (1/N is ~0.55%)
+stock_cost_bps = 5.0           # headline flat cost per side for stocks
+etf_cost_bps = 1.0             # IEF, SPY hedge
+cost_sweep_bps = [0, 2, 5, 10, 20, 40]
+turnover_penalty = true        # convex allocators charge the same cost in the objective
+
+[risk]
+vol_horizon = 22               # trading days ahead
+har_refit_every = 21
+vrp_window = 756               # trailing realised/implied variance ratio (3 years)
+shrink_residual = 0.5          # residual correlations shrunk halfway to zero
+corr_window = 756              # sleeve correlations, 3 years
+
+[views]
+momentum_lookback = 252
+momentum_skip = 21
+ic_window = 60                 # months of past rank ICs that set momentum view confidence
+equity_premium = 0.05          # prior equity risk premium (annual) for the top-level mix
+conformal_level = 0.8          # forecast-error quantile used as the worst-case radius
+error_window = 60              # months of past forecast errors
+
+[allocators]
+# Stock-book methods raced against each other. Each runs twice: historical inputs
+# (Ledoit-Wolf covariance, historical means) and forecast inputs (VIX-HAR market risk,
+# HAR stock risk, momentum views with earned confidence).
+methods = ["equal", "inverse_vol", "min_variance", "risk_parity", "hrp",
+           "mean_variance", "black_litterman", "robust_mv", "dro_cvar"]
+risk_aversion = 4.0
+robust_kappa = 1.0             # scales the conformal radius (fixed, not tuned)
+dro_radius = 0.005             # Wasserstein radius for DRO-CVaR in daily-return units (fixed, not tuned)
+cvar_alpha = 0.95
+
+# The PortOpt portfolio (stock book + Treasuries + pairs sleeve + cash): target volatility,
+# gross cap, sleeve caps and drawdown brake. How much of an account goes into it, and with what
+# leverage, is set by the Portfolio Engine profiles in src/rpo/account.py, not here.
+[profiles.portfolio]
+target_vol = 0.10
+max_gross = 1.0
+max_equity = 0.70
+max_pairs = 0.20
+drawdown_brake = -0.15         # halve risk while the portfolio is more than 15% below its peak
+beta_hedge = 0.0
+
+[accounts]
+start = "2003-02-01"           # account backtests start with the first trade
+margin_rate = 0.08             # yearly interest on borrowed cash (the engine's 8%)
+maintenance = 0.25             # forced sale when equity < 25% of positions
+leverage = [1.0, 1.5, 2.0, 3.0]
+grid = [1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10]   # dollars deployed, for the results-page simulator
+
+[portfolio]
+pairs_leverage = 4.0           # PairTrade's sleeve run at 4x its committed capital (~4.6% vol)
+flagship_book = "robust_mv"    # stock book used by the profiles, declared before any run
+flagship_mode = "forecast"
+
+[financing]
+borrow_spread_bps = 50.0       # leverage costs the T-bill rate plus this spread
+short_spread_bps = 25.0        # SPY hedge borrow cost

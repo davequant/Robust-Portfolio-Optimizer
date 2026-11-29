@@ -1,0 +1,139 @@
+driver,ticker,company
+AI server spending,SMCI,"Super Micro Computer, Inc."
+AI server spending,DELL,Dell Technologies Inc.
+AI server spending,HPE,Hewlett Packard Enterprise C
+AI server spending,NVDA,NVIDIA Corporation
+AI server spending,AMD,"Advanced Micro Devices, Inc."
+AI server spending,AVGO,Broadcom Inc.
+AI server spending,MRVL,"Marvell Technology, Inc."
+AI server spending,ANET,"Arista Networks, Inc."
+AI server spending,CSCO,"Cisco Systems, Inc."
+AI server spending,CIEN,Ciena Corporation
+AI server spending,COHR,Coherent Corp.
+AI server spending,LITE,Lumentum Holdings Inc.
+AI server spending,AAOI,"Applied Optoelectronics, Inc"
+AI server spending,FN,Fabrinet
+AI server spending,CRDO,Credo Technology Group Holdi
+AI server spending,ALAB,"Astera Labs, Inc."
+AI server spending,CLS,"Celestica, Inc."
+AI server spending,FLEX,Flex Ltd.
+AI server spending,JBL,Jabil Inc.
+AI server spending,SANM,Sanmina Corporation
+AI server spending,APH,Amphenol Corporation
+AI server spending,TEL,TE Connectivity plc
+AI server spending,GLW,Corning Incorporated
+AI server spending,AMKR,"Amkor Technology, Inc."
+AI server spending,ONTO,Onto Innovation Inc.
+AI server spending,KLAC,KLA Corporation
+AI server spending,LRCX,Lam Research Corporation
+AI server spending,AMAT,"Applied Materials, Inc."
+AI server spending,TER,"Teradyne, Inc."
+AI server spending,MPWR,"Monolithic Power Systems, In"
+AI server spending,VICR,Vicor Corporation
+AI server spending,INTC,Intel Corporation
+AI server spending,QCOM,QUALCOMM Incorporated
+AI server spending,SNPS,"Synopsys, Inc."
+AI server spending,CDNS,"Cadence Design Systems, Inc."
+AI server spending,FORM,"FormFactor, Inc."
+AI server spending,UCTT,"Ultra Clean Holdings, Inc."
+AI server spending,ICHR,Ichor Holdings
+AI server spending,MKSI,MKS Inc.
+AI server spending,ENTG,"Entegris, Inc."
+AI server spending,COHU,"Cohu, Inc."
+AI server spending,AEHR,Aehr Test Systems
+AI server spending,MTSI,MACOM Technology Solutions H
+AI server spending,RMBS,"Rambus, Inc."
+AI server spending,LSCC,Lattice Semiconductor Corpor
+AI server spending,SMTC,Semtech Corporation
+AI server spending,CRWV,"CoreWeave, Inc."
+AI server spending,NBIS,Nebius Group N.V.
+AI server spending,ORCL,Oracle Corporation
+AI server spending,PENG,"Penguin Solutions, Inc."
+AI server spending,KEYS,Keysight Technologies Inc.
+AI server spending,NTNX,"Nutanix, Inc."
+AI server spending,PLAB,"Photronics, Inc."
+AI server spending,AXTI,AXT Inc
+AI server spending,ACMR,"ACM Research, Inc."
+AI server spending,TTMI,"TTM Technologies, Inc."
+Bitcoin,MSTR,Strategy Inc
+Bitcoin,COIN,"Coinbase Global, Inc."
+Bitcoin,HOOD,"Robinhood Markets, Inc."
+Bitcoin,MARA,"MARA Holdings, Inc."
+Bitcoin,RIOT,"Riot Platforms, Inc."
+Bitcoin,CLSK,"CleanSpark, Inc."
+Bitcoin,IREN,IREN Limited
+Bitcoin,WULF,TeraWulf Inc.
+Bitcoin,CIFR,Cipher Digital Inc.
+Bitcoin,CORZ,"Core Scientific, Inc."
+Bitcoin,HUT,Hut 8 Corp.
+Bitcoin,BTDR,Bitdeer Technologies Group
+Bitcoin,APLD,Applied Digital Corporation
+Bitcoin,GLXY,Galaxy Digital Inc.
+Bitcoin,BMNR,BitMine Immersion Technologi
+Bitcoin,SBET,"Sharplink, Inc."
+Bitcoin,CRCL,"Circle Internet Group, Inc."
+Bitcoin,BLSH,Bullish
+Bitcoin,XYZ,"Block, Inc."
+Bitcoin,PYPL,"PayPal Holdings, Inc."
+Bitcoin,SOFI,"SoFi Technologies, Inc."
+Bitcoin,FIGR,"Figure Technology Solutions,"
+Bitcoin,ETOR,eToro Group Ltd.
+AI power demand,VST,Vistra Corp.
+AI power demand,CEG,Constellation Energy Corpora
+AI power demand,TLN,Talen Energy Corporation
+AI power demand,NRG,"NRG Energy, Inc."
+AI power demand,OKLO,Oklo Inc.
+AI power demand,SMR,NuScale Power Corporation
+AI power demand,CCJ,Cameco Corporation
+AI power demand,BWXT,"BWX Technologies, Inc."
+AI power demand,GEV,GE Vernova Inc.
+AI power demand,BE,Bloom Energy Corporation
+AI power demand,FLNC,"Fluence Energy, Inc."
+AI power demand,NNE,Nano Nuclear Energy Inc.
+AI power demand,UEC,Uranium Energy Corp.
+AI power demand,PWR,"Quanta Services, Inc."
+AI power demand,ETN,"Eaton Corporation, PLC"
+AI power demand,VRT,"Vertiv Holdings, LLC"
+AI power demand,MOD,"Modexus Solutions, Inc."
+AI power demand,AMSC,American Superconductor Corp
+AI power demand,NEE,"NextEra Energy, Inc."
+AI power demand,EQT,EQT Corporation
+AI power demand,KMI,"Kinder Morgan, Inc."
+AI power demand,WMB,"Williams Companies, Inc. (Th"
+AI power demand,PPL,PPL Corporation
+AI power demand,AES,The AES Corporation
+AI power demand,XEL,Xcel Energy Inc.
+AI power demand,ETR,Entergy Corporation
+AI power demand,PEG,Public Service Enterprise Gr
+AI power demand,D,"Dominion Energy, Inc."
+AI power demand,SO,Southern Company (The)
+AI power demand,DUK,Duke Energy Corporation (Hol
+AI power demand,NVT,nVent Electric plc
+AI power demand,GNRC,Generac Holdings Inc.
+AI power demand,FCEL,"FuelCell Energy, Inc."
+AI power demand,CWEN,"Clearway Energy, Inc."
+AI power demand,PCG,Pacific Gas & Electric Co.
+AI power demand,EIX,Edison International
+AI power demand,UUUU,Energy Fuels Inc
+AI power demand,NXE,Nexgen Energy Ltd.
+AI power demand,MTZ,"MasTec, Inc."
+AI power demand,PRIM,Primoris Services Corporatio
+AI power demand,STRL,"Sterling Infrastructure, Inc"
+Flash-memory prices,SNDK,Sandisk Corporation
+Flash-memory prices,MU,"Micron Technology, Inc."
+Flash-memory prices,WDC,Western Digital Corporation
+Flash-memory prices,STX,Seagate Technology Holdings 
+Flash-memory prices,P,"Everpure, Inc."
+Flash-memory prices,NTAP,"NetApp, Inc."
+Flash-memory prices,RMBS,"Rambus, Inc."
+Flash-memory prices,LRCX,Lam Research Corporation
+Flash-memory prices,AMAT,"Applied Materials, Inc."
+Flash-memory prices,KLAC,KLA Corporation
+Flash-memory prices,ACMR,"ACM Research, Inc."
+Flash-memory prices,PENG,"Penguin Solutions, Inc."
+Flash-memory prices,MRVL,"Marvell Technology, Inc."
+Flash-memory prices,TER,"Teradyne, Inc."
+Flash-memory prices,ONTO,Onto Innovation Inc.
+Flash-memory prices,FORM,"FormFactor, Inc."
+Flash-memory prices,ICHR,Ichor Holdings
+Flash-memory prices,UCTT,"Ultra Clean Holdings, Inc."
