@@ -1,0 +1,9 @@
+/data/*
+!/data/.gitkeep
+.venv/
+__pycache__/
+*.egg-info/
+web/build/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/

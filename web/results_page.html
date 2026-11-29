@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PortOpt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>window.Plotly || document.write('<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"><\/script>')</script>
+<style>
+/* Layout: one research column. Verdict and the four account profiles first, then account growth,
+   the evidence (forecast vs historical inputs, the stock-book race with Rulebook v2, what each layer
+   adds, credibility over time), the account simulator, today's allocation and the caveats.
+   Palette: navy ink; each account profile has its own hue, from calm teal (Conservative) to violet
+   (Hedge-Fund Level); strategies use the accent family plus orange for the rulebook. */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --fg: #131b2b; --muted: #586276; --line: #dce1ea;
+  --accent: #2b59c3; --good: #1d7a4a; --warn: #a8641a; --bad: #b4232f;
+  --p-conservative: #138a7e; --p-baseline: #2b59c3; --p-aggressive: #d0672b; --p-hedge_fund: #7a4fc4;
+  --naive: #8a93a3; --bench: #b9a36a; --band: rgba(43,89,195,0.13);
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1320; --panel: #151c2c; --fg: #e4e9f3; --muted: #97a1b5; --line: #263049;
+  --accent: #7aa2ff; --good: #5cc08a; --warn: #e0a54b; --bad: #ef7b7b;
+  --p-conservative: #3cc3b2; --p-baseline: #7aa2ff; --p-aggressive: #f0955b; --p-hedge_fund: #b393f5;
+  --naive: #8590a6; --bench: #cdb77c; --band: rgba(122,162,255,0.16); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1320; --panel: #151c2c; --fg: #e4e9f3; --muted: #97a1b5; --line: #263049;
+  --accent: #7aa2ff; --good: #5cc08a; --warn: #e0a54b; --bad: #ef7b7b;
+  --p-conservative: #3cc3b2; --p-baseline: #7aa2ff; --p-aggressive: #f0955b; --p-hedge_fund: #b393f5;
+  --naive: #8590a6; --bench: #cdb77c; --band: rgba(122,162,255,0.16); color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55 }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 34px }
+header { display: flex; flex-direction: column; gap: 10px }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+h1 { font-family: var(--display); font-size: clamp(30px, 5.5vw, 46px); line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance }
+h1 .brand { color: var(--accent) }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 6px; text-wrap: balance }
+h3 { font-size: 16px; margin: 0 0 6px; font-weight: 600 }
+p { margin: 0 0 10px }
+.lead { font-size: 18px; color: var(--fg) }
+.small { font-size: 13.5px; color: var(--muted) }
+a { color: var(--accent) }
+section { display: flex; flex-direction: column; gap: 12px }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0 }
+.verdict { border-left: 4px solid var(--accent); background: var(--panel); border-radius: 8px; padding: 14px 16px }
+.verdict p:last-child { margin: 0 }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr } }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.card .name { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--c) }
+.card .spec { font-size: 12.5px; color: var(--muted); font-family: var(--mono) }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 14px }
+.kv span:nth-child(even) { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right }
+.card .big { font-family: var(--mono); font-size: 26px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums }
+.card .big small { font-family: var(--body); font-size: 13px; color: var(--muted); font-weight: 400 }
+.drv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 700px) { .drv { grid-template-columns: 1fr 1fr } }
+.drv div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; min-width: 0 }
+.drv b { display: block; font-size: 14px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted) }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel) }
+.seg button { font: inherit; font-size: 13.5px; border: 0; background: transparent; color: var(--muted); padding: 6px 11px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel) }
+.seg-select label { font-size: 13.5px; color: var(--muted); padding: 6px 4px 6px 11px; display: inline-flex; align-items: center }
+.seg-select select { font: inherit; font-size: 13.5px; border: 0; background: transparent; color: var(--fg); padding: 6px 8px 6px 4px; cursor: pointer }
+.seg-select select option { background: var(--panel); color: var(--fg) }
+.seg button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.chart { width: 100%; height: 380px }
+.chart.tall { height: 440px }
+.chart.short { height: 300px }
+tr.bench td { color: var(--muted) }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel) }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg) }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap }
+th.n { text-align: right }
+tr:last-child td { border-bottom: none }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap }
+.pill.good { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good) }
+.pill.mid { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn) }
+.pill.bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad) }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr } }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 800px) { .flow { grid-template-columns: 1fr 1fr } }
+@media (max-width: 440px) { .flow { grid-template-columns: 1fr } }
+.flow > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; font-size: 14px; min-width: 0 }
+.flow b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px }
+.sim { display: grid; grid-template-columns: 300px 1fr; gap: 16px }
+@media (max-width: 860px) { .sim { grid-template-columns: 1fr } }
+.sim form { display: flex; flex-direction: column; gap: 12px }
+.sim label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--muted) }
+.sim label output { font-family: var(--mono); color: var(--fg); font-size: 14px }
+.sim input[type=range] { width: 100%; accent-color: var(--accent) }
+.sim .pair { display: grid; grid-template-columns: 1fr 110px; gap: 10px; align-items: center }
+.sim input[type=number] { font: inherit; font-family: var(--mono); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); width: 100%; box-sizing: border-box }
+.sim select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg) }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px }
+.tile { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px }
+.tile b { display: block; font-family: var(--mono); font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums }
+.tile span { font-size: 12.5px; color: var(--muted) }
+ul { margin: 0 0 8px; padding-left: 20px } li { margin-bottom: 5px }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px }
+code { font-family: var(--mono); font-size: .9em }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow" id="eyebrow">Robust Portfolio Optimizer</span>
+  <h1><span class="brand">PortOpt</span>: a forecast-aware robust optimizer for US stocks</h1>
+  <p class="lead">Allocation rules raced on the 168 US stocks of the Portfolio Engine universe, including the Engine's own Rulebook v2 and its four drivers. The optimizer is fed either by history or by the forecasts from the sibling projects (VolFore's volatility model, CurveCast's bond forecasts, PairTrade's pairs sleeve), and every forecast is trusted only as much as its own out-of-sample record has earned. Each strategy is then traded day by day under the Portfolio Engine's four account profiles.</p>
+</header>
+
+<section class="verdict" id="verdict"></section>
+
+<section>
+  <h2>Four account profiles</h2>
+  <p>The profiles are the Portfolio Engine's. Each one sets how much of the account's capital goes into the strategy and how every order is placed: a dollar cap per order, a cap as a share of the stock's daily dollar volume, slippage on every dollar traded, a $1 fee per order and whole shares only. Hedge-Fund Level has none of these frictions and is defined by its capital instead, $100 million, an amount only large funds can place. Leverage multiplies the share invested, so Retail Baseline at 2x has 100% of its capital at work, half of it borrowed at 8% a year. The numbers below come from trading each strategy through the daily account engine since February 2003.</p>
+  <div class="controls">
+    <div class="seg" id="segCardStrat" role="group" aria-label="Strategy"></div>
+    <div class="seg" id="segCardLev" role="group" aria-label="Leverage"><button aria-pressed="true" data-v="1">No leverage</button><button aria-pressed="false" data-v="1.5">1.5x</button><button aria-pressed="false" data-v="2">2x</button><button aria-pressed="false" data-v="3">3x</button></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="small" id="cardNote"></p>
+</section>
+
+<section>
+  <h2>Account growth over time</h2>
+  <p>What each profile's starting capital ($100,000, or $100 million at Hedge-Fund Level) would be worth at each month-end from the start year you pick (February 2003 by default, the first trade), after slippage, fees, order caps, interest on cash and margin, and forced sales. The y axis is the account value in dollars. On the log scale an equal vertical distance means the same percentage gain, so a steady line means steady compounding and a dip shows a drawdown at its true size. The chart covers 23 years because that is all the history these stocks and the sibling forecasts allow, and a quant needs it: a Sharpe ratio measured over N years is uncertain by roughly one divided by the square root of N, so 23 years narrows it to about ±0.2, and the window takes in very different markets (the 2008 crash, the 2020 pandemic, the 2022 rate shock). A strategy that only looks good over a few calm years tells you nothing. The shaded part from 2019 is the holdout, which was never used to choose any setting.</p>
+  <div class="controls">
+    <div class="seg" id="segProfile" role="group" aria-label="Profile"></div>
+    <div class="seg" id="segLev" role="group" aria-label="Leverage"><button aria-pressed="true" data-v="1">No leverage</button><button aria-pressed="false" data-v="1.5">1.5x</button><button aria-pressed="false" data-v="2">2x</button><button aria-pressed="false" data-v="3">3x</button></div>
+    <div class="seg" id="segScale" role="group" aria-label="Scale"><button aria-pressed="true" data-v="log">Log</button><button aria-pressed="false" data-v="linear">Linear</button></div>
+    <div class="seg seg-select"><label for="eqStart">Start year</label><select id="eqStart"></select></div>
+  </div>
+  <div class="panel"><div id="chEquity" class="chart tall"></div></div>
+  <p class="small" id="eqNote"></p>
+</section>
+
+<section>
+  <h2>Does feeding the optimizer forecasts help?</h2>
+  <p>The cleanest test in the study. The PortOpt portfolio (stock book, Treasuries, pairs sleeve and cash at a 10% volatility target) is built three ways. <strong>Forecast-aware</strong> is the real portfolio: the optimizer fed the forecasts. <strong>Historical inputs</strong> is the identical optimizer, constraints and costs fed only past averages and past covariances, so any gap between the two is what the forecasts are worth. <strong>Naive risk targeting</strong> skips the optimizer: equal weights in the stocks and inverse-volatility weights across the sleeves at the same risk level, the rule of thumb any optimizer has to beat. Bars show the Sharpe ratio difference with a 95% block-bootstrap interval.</p>
+  <div class="panel"><div id="chDiff" class="chart short"></div></div>
+  <div class="controls"><div class="seg" id="segPeriod" role="group" aria-label="Period"><button aria-pressed="true" data-v="full">Full period</button><button aria-pressed="false" data-v="dev">Development</button><button aria-pressed="false" data-v="holdout">Holdout</button></div></div>
+  <div class="tablewrap"><table id="tblProfiles"></table></div>
+</section>
+
+<section>
+  <h2>The stock-book race</h2>
+  <p>Inside the stock book, the rules compete on the same universe, dates and 5 bp cost. The nine optimizer rules run monthly with a 3% cap per stock, once on historical and once on forecast inputs. Rulebook v2 trades its own signals in five slots; <em>Rulebook + optimizer</em> keeps the rulebook's picks but sizes them by minimum variance on the forecast covariance; <em>Robust MV + driver filter</em> is the robust book with the rulebook's F1 filter (no names whose driver is off). Dots show each rule's net Sharpe minus 1/N with a 95% interval; anything crossing zero is indistinguishable from equal weighting.</p>
+  <div class="controls"><div class="seg" id="segRacePeriod" role="group" aria-label="Period"><button aria-pressed="true" data-v="full">Full period</button><button aria-pressed="false" data-v="dev">Development</button><button aria-pressed="false" data-v="holdout">Holdout</button></div></div>
+  <div class="panel"><div id="chRace" class="chart tall"></div></div>
+  <div class="tablewrap"><table id="tblRace"></table></div>
+</section>
+
+<section>
+  <h2>Rulebook v2 on 23 years of history</h2>
+  <p id="rbIntro"></p>
+  <div class="drv" id="drvNow"></div>
+  <div class="panel"><h3>Driver state over time (share of each month the driver was on)</h3><div id="chDrivers" class="chart" style="height:230px"></div><p class="small">Drag right on the year axis to zoom in (down to single months) and left to zoom out; drag inside the chart to move along the timeline; double-click to reset.</p></div>
+  <div class="tablewrap"><table id="tblRule"></table></div>
+  <p class="small" id="rbNote"></p>
+</section>
+
+<section>
+  <h2>What each layer adds</h2>
+  <p>The PortOpt portfolio built up one change at a time, from a plain 60/40 portfolio to the flagship. Each bar is the change in full-period Sharpe from the step before; the marker shows the holdout Sharpe of each step.</p>
+  <div class="panel"><div id="chAttr" class="chart"></div></div>
+</section>
+
+<section>
+  <h2>Confidence earned, month by month</h2>
+  <p>How much the optimizer trusted each forecaster at each rebalance (0 = ignore it and use the prior, 1 = take it at face value), from the slope of past outcomes on past forecasts. Bond forecasts were trusted in 2003 to 2007 and 2014 to 2019, lost their credibility in the 2008 crisis and again from 2020. Momentum never earned meaningful weight, and the pairs sleeve earned only a little, briefly.</p>
+  <div class="panel"><div id="chCred" class="chart short"></div></div>
+</section>
+
+<section>
+  <h2>Account simulator</h2>
+  <p>Your own numbers on the real history. Pick a strategy and a profile, then type or slide the starting capital and the share of capital invested (the profile's own share is the default). Leverage multiplies that share and the borrowed part costs 8% a year. If the account's equity falls below 25% of its positions, everything is sold, as in the Portfolio Engine. The account is replayed month by month from February 2003 using accounts that were run through the daily engine at sizes from $10,000 to $10 billion, so order caps, volume limits, whole shares and fees scale with the money you deploy.</p>
+  <div class="panel sim">
+    <form id="simForm" onsubmit="return false">
+      <label for="simStrat">Strategy<select id="simStrat"></select></label>
+      <label for="simProfile">Profile<select id="simProfile"></select></label>
+      <label for="simCapital">Starting capital<span class="pair"><input type="range" id="simCapital" min="0" max="9" step="0.25" value="3" aria-label="Starting capital slider"><input type="number" id="simCapitalN" min="1000" step="1000" value="100000" aria-label="Starting capital in dollars"></span></label>
+      <label for="simRisk">Share of capital invested, before leverage (%)<span class="pair"><input type="range" id="simRisk" min="5" max="100" step="5" value="50" aria-label="Share invested slider"><input type="number" id="simRiskN" min="1" max="100" step="1" value="50" aria-label="Share invested in percent"></span></label>
+      <label for="simLev">Leverage<select id="simLev"><option value="1">None</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="3">3x</option></select></label>
+      <label for="simYears">Holding period for the start-month test <output id="oYears"></output><input type="range" id="simYears" min="1" max="15" step="1" value="5"></label>
+    </form>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="tiles" id="simTiles"></div>
+      <div id="chSim" class="chart short"></div>
+      <div id="chStarts" class="chart short"></div>
+      <p class="small" id="simNote"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="flow">
+    <div><b>1 · Risk</b>Market risk from a HAR model on the VIX (VolFore's winning model), scaled by the realised-to-implied variance ratio. Stock-specific risk from a pooled HAR model. Combined in a single-index covariance.</div>
+    <div><b>2 · Signals</b>Equilibrium prior plus forecasts: 12-1 momentum for stocks, CurveCast's forecast combination for Treasuries, a trailing mean for the pairs sleeve, each scaled by its earned credibility. Rulebook v2 setups and driver states from prices.</div>
+    <div><b>3 · Allocation</b>Stock book by robust mean-variance (declared before any run). The top-level mix maximises worst-case return at a 10% volatility target with sleeve caps and turnover cost.</div>
+    <div><b>4 · Accounts</b>Each strategy is traded day by day under the four profiles: share invested, leverage, order and volume caps, slippage, fees, whole shares, margin interest and forced sales.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Allocation at the latest rebalance</h2>
+  <div class="grid2">
+    <div class="panel"><h3>Robust stock book by driver</h3><div id="chSector" class="chart" style="height:440px"></div></div>
+    <div class="tablewrap"><table id="tblLatest" style="min-width:0"></table></div>
+  </div>
+  <p class="small" id="latestNote"></p>
+</section>
+
+<section>
+  <h2>Overfitting checks and caveats</h2>
+  <div class="panel" id="caveats"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+const D = __RPO_DATA__;
+const AP = ["conservative", "baseline", "aggressive", "hedge_fund"];
+const ST = ["portfolio", "book", "rulebook", "rulebook_opt", "equal", "spy"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = (x, d = 1) => x == null || !isFinite(x) ? "–" : (x * 100).toFixed(d) + "%";
+const num = (x, d = 2) => x == null || !isFinite(x) ? "–" : x.toFixed(d);
+const sgn = (x, d = 2) => x == null || !isFinite(x) ? "–" : (x >= 0 ? "+" : "") + x.toFixed(d);
+const int = x => Math.round(x).toLocaleString("en-US");
+const money = x => !isFinite(x) ? "–" : x >= 1e9 ? "$" + (x / 1e9).toFixed(x >= 1e10 ? 0 : 1) + "B" : x >= 1e6 ? "$" + (x / 1e6).toFixed(x >= 1e7 ? 0 : 1) + "M" : x >= 1e3 ? "$" + (x / 1e3).toFixed(0) + "k" : "$" + x.toFixed(0);
+const row = (g, n, p) => D.mix.find(r => r.group === g && r.name === n && r.period === p);
+const PR = D.accounts.profiles, SL = D.labels.strategies;
+const acct = (s, p, l) => D.accounts.summary.find(r => r.strategy === s && r.profile === p && Math.abs(r.leverage - l) < 1e-9);
+const SC = { portfolio: "--accent", book: "--p-conservative", rulebook: "--p-aggressive", rulebook_opt: "--p-hedge_fund", equal: "--naive", spy: "--bench" };
+const levKey = l => String(+l);
+
+function layout(extra = {}) {
+  const fg = css("--fg"), mu = css("--muted"), ln = css("--line");
+  return Object.assign({
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 64, r: 16, t: 10, b: 40 },
+    font: { family: "Inter, system-ui, sans-serif", color: fg, size: 12.5 },
+    xaxis: { gridcolor: ln, zerolinecolor: ln, color: mu }, yaxis: { gridcolor: ln, zerolinecolor: mu, color: mu },
+    legend: { orientation: "h", y: -0.18, font: { color: mu } }, hoverlabel: { font: { family: "IBM Plex Mono, monospace" } }
+  }, extra);
+}
+const CFG = { displayModeBar: false, responsive: true };
+// Legend entries get a fixed width from their label length, so they never pile up when a browser measures text
+// before the page is laid out or the web font arrives (seen on phones); charts are redrawn once fonts load or a chart scrolls into view.
+const legendFix = (data, lay) => { if (!lay || lay.showlegend === false) return; const names = data.filter(t => t.showlegend !== false && t.name).map(t => String(t.name).length);
+  if (names.length) lay.legend = Object.assign({ entrywidthmode: "pixels", entrywidth: Math.round(Math.max(...names) * 7.4 + 46) }, lay.legend || {}); };
+const plotlyReact = Plotly.react.bind(Plotly), plotlyNew = Plotly.newPlot.bind(Plotly);
+Plotly.react = (gd, data, lay, cfg) => { legendFix(data, lay); return plotlyReact(gd, data, lay, cfg); };
+Plotly.newPlot = (gd, data, lay, cfg) => { legendFix(data, lay); return plotlyNew(gd, data, lay, cfg); };
+const redrawAll = () => document.querySelectorAll(".js-plotly-plot").forEach(p => { try { Plotly.Plots.resize(p); } catch (e) {} });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAll);
+window.addEventListener("load", () => setTimeout(redrawAll, 300));
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.target.classList.contains("js-plotly-plot")) { Plotly.Plots.resize(e.target); io.unobserve(e.target); } }));
+  window.addEventListener("load", () => document.querySelectorAll(".js-plotly-plot").forEach(p => io.observe(p))); }
+// Drag left or right on a chart's date axis to zoom in or out around the pointer, drag inside the chart to pan, double-click to reset.
+function axisZoom(id, months) {
+  const gd = document.getElementById(id), DAY = 864e5;
+  const lo = Date.parse(months[0] + "-01") - 16 * DAY, hi = Date.parse(months[months.length - 1] + "-01") + 16 * DAY;
+  const iso = ms => new Date(ms).toISOString().slice(0, 10);
+  const onAxis = e => { const z = gd._fullLayout && gd._fullLayout._size; if (!z) return null; const r = gd.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    return x >= z.l && x <= z.l + z.w && y >= z.t + z.h && y <= z.t + z.h + z.b ? { x, z } : null; };
+  const range = () => { const r = gd._fullLayout.xaxis.range.map(v => typeof v === "number" ? v : Date.parse(v)); return r; };
+  let drag = null;
+  const inPlot = e => { const z = gd._fullLayout && gd._fullLayout._size; if (!z) return false; const r = gd.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    return x >= z.l && x <= z.l + z.w && y >= z.t && y < z.t + z.h; };
+  gd.addEventListener("mousemove", e => { if (!drag) gd.style.cursor = onAxis(e) ? "ew-resize" : inPlot(e) ? "grab" : ""; });
+  gd.addEventListener("mousedown", e => { const h = onAxis(e), p = !h && inPlot(e); if (!h && !p) return; e.preventDefault(); e.stopPropagation();
+    const [a, b] = range(); drag = { x0: e.clientX, a, b, pan: p, w: gd._fullLayout._size.w, anchor: h ? a + (b - a) * (h.x - h.z.l) / h.z.w : 0 }; }, true);
+  window.addEventListener("mousemove", e => { if (!drag) return; const f = Math.exp(-(e.clientX - drag.x0) / 120);
+    if (drag.pan) { const span = drag.b - drag.a; let a = drag.a - (e.clientX - drag.x0) / drag.w * span; a = Math.max(lo, Math.min(hi - span, a));
+      Plotly.relayout(gd, { "xaxis.range": [iso(a), iso(a + span)] }); return; }
+    let span = Math.min(hi - lo, Math.max(90 * DAY, (drag.b - drag.a) * f)), k = (drag.anchor - drag.a) / (drag.b - drag.a);
+    let a = drag.anchor - k * span, b = a + span; if (a < lo) { a = lo; b = lo + span; } if (b > hi) { b = hi; a = hi - span; }
+    Plotly.relayout(gd, { "xaxis.range": [iso(a), iso(b)] }); });
+  window.addEventListener("mouseup", () => { drag = null; });
+  gd.addEventListener("dblclick", () => Plotly.relayout(gd, { "xaxis.range": [iso(lo), iso(hi)] }));
+}
+function seg(id, onChange) {
+  const el = document.getElementById(id);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    onChange(b.dataset.v);
+  });
+}
+function segFill(id, keys, labels, cur) {
+  document.getElementById(id).innerHTML = keys.map(k => `<button aria-pressed="${k === cur}" data-v="${k}">${labels[k]}</button>`).join("");
+}
+// dollar labels with k, M and B (Plotly's SI format would write G for billions)
+const tickMoney = v => { const a = Math.abs(v), f = (x, u) => "$" + (+x.toFixed(2)).toString() + u; return a >= 1e12 ? f(v / 1e12, "T") : a >= 1e9 ? f(v / 1e9, "B") : a >= 1e6 ? f(v / 1e6, "M") : a >= 1e3 ? f(v / 1e3, "k") : "$" + v.toFixed(0); };
+function linTicks(hi) { const raw = hi / 5, p = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= raw); const t = []; for (let v = 0; v <= hi * 1.05; v += st) t.push(v); return t; }
+const moneyAxis = (type, lo, hi) => { const tv = type === "log" ? logTicks(lo, hi) : linTicks(hi); return { tickvals: tv, ticktext: tv.map(tickMoney) }; };
+// dollar ticks for a log axis: 1, 2, 5 times powers of ten inside the data range
+function logTicks(lo, hi) {
+  const t = []; for (let e = Math.floor(Math.log10(Math.max(lo, 1))); e <= Math.ceil(Math.log10(hi)); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (v >= lo * 0.8 && v <= hi * 1.25) t.push(v); }
+  return t.length > 9 ? t.filter(v => /^1/.test(String(v))) : t;
+}
+const profSpec = p => { const e = PR[p]; return e.ticket == null ? "no order caps · no slippage or fees · fractional shares" : `orders ≤ ${money(e.ticket)} and ${pct(e.adv_share, 2)} of daily volume · ${pct(e.slippage, 2)} slippage · $${e.fee} per order · whole shares`; };
+
+// ---------------------------------------------------------------- header + verdict
+const M = D.meta;
+document.getElementById("eyebrow").textContent = `Robust Portfolio Optimizer · ${M.n_stocks} US stocks · ${M.first_rebalance.slice(0, 4)} to ${M.prices_last.slice(0, 4)} · updated ${M.generated}`;
+(function verdict() {
+  const f = row("portfolio", "flagship", "full"), fh = row("portfolio", "flagship", "holdout"), s6 = row("base", "60/40 (1/N stocks + IEF)", "full");
+  const rf = D.race.filter(r => r.period === "full");
+  const rb = rf.find(r => r.rule === "rulebook"), ro = rf.find(r => r.rule === "rulebook_opt"), eq = rf.find(r => r.rule === "equal");
+  const a1 = acct("portfolio", "baseline", 1), r1 = acct("rulebook", "baseline", 1), r2 = acct("rulebook", "baseline", 2), a3 = acct("rulebook", "aggressive", 3);
+  const st = D.rulebook.stats[0];
+  document.getElementById("verdict").innerHTML = `<p><strong>Verdict.</strong> After costs the PortOpt portfolio earned ${pct(f.cagr)} a year at ${pct(f.vol)} volatility (Sharpe ${num(f.sharpe)}, worst drawdown ${pct(f.max_dd)}), against a Sharpe of ${num(s6.sharpe)} for a 60/40 mix of the same stocks. Feeding the optimizer forecasts instead of history adds ${sgn(f.sr_diff_vs_hist)} Sharpe over the full period (p ${num(f.p_hist)}) and ${sgn(fh.sr_diff_vs_hist)} in the 2019+ holdout: helpful, not proven. Rulebook v2 holds up on prices: ${int(st.n)} trades since 2003 with a profit factor of ${num(st.pf)}, and as a five-slot book a net Sharpe of ${num(rb.sharpe)} against ${num(eq.sharpe)} for 1/N (${sgn(rb.diff)}, p ${num(rb.p)}). Sizing its picks with the optimizer gives ${num(ro.sharpe)} at ${pct(ro.vol)} volatility instead of ${pct(rb.vol)}. In a Retail Baseline account of $100,000 the PortOpt portfolio grew to ${money(a1.final)}, the rulebook to ${money(r1.final)} unlevered and ${money(r2.final)} at 2x, and leverage cuts both ways: the rulebook in an Aggressive account at 3x hit ${a3.forced_sales} forced sale${a3.forced_sales === 1 ? "" : "s"} and a ${pct(a3.max_dd, 0)} drawdown. The 168 names were picked with hindsight, so absolute returns are flattered for every strategy here; the comparisons between rules are the fair part.</p>`;
+})();
+
+// ---------------------------------------------------------------- cards
+let cardS = "portfolio", cardL = 1;
+segFill("segCardStrat", ST, SL, cardS);
+seg("segCardStrat", v => { cardS = v; drawCards(); });
+seg("segCardLev", v => { cardL = +v; drawCards(); });
+function drawCards() {
+  document.getElementById("cards").innerHTML = AP.map(p => {
+    const e = PR[p], a = acct(cardS, p, cardL);
+    const big = p === "hedge_fund" ? `${money(e.capital)} <small>of capital, all invested</small>` : `${pct(e.alloc * cardL, 0)} <small>of capital${cardL > 1 ? ` (${pct(e.alloc, 0)} × ${cardL}x)` : ""}</small>`;
+    return `<div class="card" style="--c:var(--p-${p})"><div class="name">${e.label}</div>
+      <div class="big">${big}</div><div class="spec">${profSpec(p)}</div>
+      <div class="kv"><span>Start</span><span>${money(e.capital)}</span><span>End value</span><span>${money(a.final)}</span>
+      <span>Return / yr</span><span>${pct(a.cagr)}</span><span>Worst drawdown</span><span>${pct(a.max_dd)}</span>
+      <span>Average invested</span><span>${pct(a.avg_invested, 0)}</span><span>Orders not filled</span><span>${pct(a.unfilled_share, 0)}</span>
+      <span>Forced sales</span><span>${a.forced_sales}</span></div></div>`;
+  }).join("");
+  document.getElementById("cardNote").textContent = `${SL[cardS]}${cardL > 1 ? ` at ${cardL}x leverage` : ", no leverage"}, February 2003 to ${M.prices_last}. "Average invested" is the value of the positions over the account's equity; it sits below the profile's share when orders are capped or the strategy holds cash. "Orders not filled" is the share of wanted trading that the order caps blocked.`;
+}
+drawCards();
+
+// ---------------------------------------------------------------- account growth
+let curP = "baseline", curL = 1, curScale = "log", curStart = 0;
+const eqStart = document.getElementById("eqStart");
+eqStart.innerHTML = D.accounts.months.map((m, i) => [m, i]).filter(([m], i, a) => i === 0 || m.slice(0, 4) !== a[i - 1][0].slice(0, 4))
+  .filter(([m]) => +m.slice(0, 4) <= +M.prices_last.slice(0, 4) - 1).map(([m, i]) => `<option value="${m.slice(0, 4)}">${m.slice(0, 4)}</option>`).join("");
+eqStart.addEventListener("input", () => { curStart = +eqStart.value === 2003 ? 0 : D.grid.months.indexOf(eqStart.value + "-01"); drawEquity(); });
+segFill("segProfile", AP, Object.fromEntries(AP.map(p => [p, PR[p].label])), curP);
+seg("segProfile", v => { curP = v; drawEquity(); });
+seg("segLev", v => { curL = +v; drawEquity(); });
+seg("segScale", v => { curScale = v; drawEquity(); });
+function drawEquity() {
+  // from 2003: the daily account engine's own runs; a later start opens a new account that year,
+  // replayed month by month (as in the simulator below) from accounts run through the daily engine
+  const daily = curStart <= 0, n = D.grid.months.length;
+  const x = daily ? D.accounts.months : D.grid.months.slice(curStart), E = D.accounts.equity;
+  let lo = Infinity, hi = 0;
+  const vals = {};
+  const tr = ST.map(s => {
+    const raw = daily ? E[`${s}|${curP}|${levKey(curL)}`] : Array.from(replay(s, curP, PR[curP].capital, PR[curP].alloc, curL, curStart, n - curStart)[0]);
+    vals[s] = raw;
+    const y = raw.map(v => v > 0 ? v : null);
+    y.forEach(v => { if (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    return { name: SL[s], x, y, type: "scatter", mode: "lines", line: { color: css(SC[s]), width: s === "portfolio" || s === "rulebook" ? 2.6 : 1.4, dash: s === "spy" ? "dash" : s === "equal" ? "dot" : "solid" },
+      hovertemplate: "%{x}: $%{y:,.0f}<extra>" + SL[s] + "</extra>" };
+  });
+  const hs = M.holdout_start.slice(0, 7), h0 = hs > x[0] ? hs : x[0];
+  Plotly.react("chEquity", tr, layout({ yaxis: { type: curScale, gridcolor: css("--line"), color: css("--muted"), title: { text: "Account value ($)" }, automargin: true, ...moneyAxis(curScale, lo, hi) },
+    shapes: [{ type: "rect", xref: "x", yref: "paper", x0: h0, x1: x[x.length - 1], y0: 0, y1: 1, fillcolor: css("--band"), line: { width: 0 } }],
+    annotations: [{ x: h0, y: 1, xref: "x", yref: "paper", text: "holdout", showarrow: false, xanchor: "left", yanchor: "top", font: { color: css("--muted"), size: 11 } }] }), CFG);
+  const stat = s => { const v = vals[s], f = v[v.length - 1], c = PR[curP].capital, yrs = v.length / 12; let pk = c, dd = 0; for (const w of v) { pk = Math.max(pk, w); dd = Math.min(dd, pk > 0 ? w / pk - 1 : 0); }
+    return `${money(f)} (${pct(f > 0 ? (f / c) ** (1 / yrs) - 1 : -1)} a year, worst month-end drawdown ${pct(dd)})`; };
+  document.getElementById("eqNote").textContent = `${PR[curP].label}${curL > 1 ? ` at ${curL}x` : ""}, ${money(PR[curP].capital)} from ${x[0]}: the PortOpt portfolio ends at ${stat("portfolio")}, Rulebook v2 at ${stat("rulebook")}. ${daily ? "From 2003 the curves are the daily account engine's own runs." : "A later start opens a new account that year, replayed month by month like the simulator below."} An account that is wiped out leaves the chart.`;
+}
+drawEquity();
+
+// ---------------------------------------------------------------- forecast vs history / naive
+let curPeriod = "full";
+seg("segPeriod", v => { curPeriod = v; drawTable(); });
+(function drawDiff() {
+  const per = ["full", "dev", "holdout"], lab = { full: "Full period", dev: "Development (to 2018)", holdout: "Holdout (2019 on)" };
+  const mk = (name, k, col) => {
+    const rs = per.map(p => row("portfolio", "flagship", p));
+    const d = rs.map(r => r[`sr_diff_vs_${k}`]), lo = rs.map(r => r[`lo_${k}`]), hi = rs.map(r => r[`hi_${k}`]), pv = rs.map(r => r[`p_${k}`]);
+    return { type: "bar", name, x: per.map(p => lab[p]), y: d, marker: { color: css(col) },
+      error_y: { type: "data", symmetric: false, array: hi.map((h, i) => h - d[i]), arrayminus: lo.map((l, i) => d[i] - l), color: css("--muted"), thickness: 1.2, width: 5 },
+      text: pv.map(p => "p = " + num(p)), textposition: "outside", cliponaxis: false, hovertemplate: "%{x}: %{y:+.2f}<extra>" + name + "</extra>" };
+  };
+  Plotly.react("chDiff", [mk("Forecast inputs minus historical inputs", "hist", "--accent"), mk("Forecast-aware minus naive risk targeting", "naive", "--naive")],
+    layout({ barmode: "group", yaxis: { title: { text: "Sharpe difference" }, zeroline: true, zerolinecolor: css("--muted"), gridcolor: css("--line"), color: css("--muted") }, margin: { l: 64, r: 10, t: 24, b: 40 }, legend: { orientation: "h", y: -0.2, font: { color: css("--muted") } } }), CFG);
+})();
+function drawTable() {
+  const t = document.getElementById("tblProfiles");
+  let h = `<thead><tr><th>Portfolio</th><th class="n">Return / yr</th><th class="n">Volatility</th><th class="n">Sharpe</th><th class="n">Worst drawdown</th><th class="n">Worst month</th><th class="n">Sharpe vs naive [95% CI]</th><th class="n">p</th></tr></thead><tbody>`;
+  for (const n of ["flagship", "historical", "naive"]) {
+    const r = row("portfolio", n, curPeriod);
+    h += `<tr><td>${n === "flagship" ? `<strong style="color:var(--accent)">${D.labels.names[n]}</strong>` : D.labels.names[n]}</td><td class="n">${pct(r.cagr)}</td><td class="n">${pct(r.vol)}</td><td class="n">${num(r.sharpe)}</td><td class="n">${pct(r.max_dd)}</td><td class="n">${pct(r.worst_month)}</td><td class="n">${n === "naive" ? "benchmark" : `${sgn(r.sr_diff_vs_naive)} [${sgn(r.lo_naive)}, ${sgn(r.hi_naive)}]`}</td><td class="n">${n === "naive" ? "" : num(r.p_naive)}</td></tr>`;
+  }
+  for (const n of ["60/40 (1/N stocks + IEF)", "1/N stocks", "S&P 500 (SPY)"]) {
+    const r = row("base", n, curPeriod);
+    h += `<tr class="bench"><td>${n}</td><td class="n">${pct(r.cagr)}</td><td class="n">${pct(r.vol)}</td><td class="n">${num(r.sharpe)}</td><td class="n">${pct(r.max_dd)}</td><td class="n">${pct(r.worst_month)}</td><td></td><td></td></tr>`;
+  }
+  t.innerHTML = h + "</tbody>";
+}
+drawTable();
+
+// ---------------------------------------------------------------- race
+let racePeriod = "full";
+seg("segRacePeriod", v => { racePeriod = v; drawRace(); });
+function drawRace() {
+  const r = D.race.filter(x => x.period === racePeriod && x.mode !== "forecast risk only" && x.rule !== "equal");
+  const tr = ["historical", "forecast"].map((mode, j) => {
+    const xs = r.filter(x => x.mode === mode);
+    return { type: "scatter", mode: "markers", name: mode === "forecast" ? "Forecast inputs" : "Historical inputs / price signals only",
+      y: xs.map(x => x.label), x: xs.map(x => x.diff),
+      error_x: { type: "data", symmetric: false, array: xs.map(x => x.hi - x.diff), arrayminus: xs.map(x => x.diff - x.lo), color: j ? css("--accent") : css("--naive"), thickness: 1.4, width: 0 },
+      marker: { size: 10, color: xs.map(x => x.rule.startsWith("rulebook") ? css("--p-aggressive") : j ? css("--accent") : css("--naive")), symbol: j ? "circle" : "diamond" },
+      hovertemplate: "%{y}: %{x:+.2f}<extra>" + mode + "</extra>" };
+  });
+  const order = Object.keys(D.labels.rules).filter(k => k !== "equal").map(k => D.labels.rules[k]);
+  Plotly.react("chRace", tr, layout({ xaxis: { title: { text: "Net Sharpe minus 1/N" }, zeroline: true, zerolinecolor: css("--muted"), zerolinewidth: 2, gridcolor: css("--line"), color: css("--muted") },
+    yaxis: { autorange: "reversed", categoryorder: "array", categoryarray: order, gridcolor: css("--line"), color: css("--fg") }, margin: { l: 200, r: 16, t: 10, b: 60 } }), CFG);
+  const rows = D.race.filter(x => x.period === racePeriod && x.mode !== "forecast risk only").sort((a, b) => b.sharpe - a.sharpe);
+  let h = `<thead><tr><th>Rule</th><th>Inputs</th><th class="n">Net Sharpe</th><th class="n">Return / yr</th><th class="n">Vol</th><th class="n">Max DD</th><th class="n">Turnover / yr</th><th class="n">Eff. names</th><th class="n">vs 1/N [95% CI]</th><th class="n">Break-even bp</th></tr></thead><tbody>`;
+  for (const x of rows) h += `<tr${x.rule.startsWith("rulebook") ? ' style="font-weight:600"' : ""}><td>${x.label}</td><td>${x.rule === "equal" ? "none" : x.rule === "rulebook" ? "prices, drivers" : x.mode}</td><td class="n">${num(x.sharpe)}</td><td class="n">${pct(x.cagr)}</td><td class="n">${pct(x.vol)}</td><td class="n">${pct(x.max_dd)}</td><td class="n">${num(x.turnover, 1)}x</td><td class="n">${num(x.n_eff, 0)}</td><td class="n">${x.rule === "equal" ? "" : `${sgn(x.diff)} [${sgn(x.lo)}, ${sgn(x.hi)}]`}</td><td class="n">${x.breakeven || ""}</td></tr>`;
+  document.getElementById("tblRace").innerHTML = h + "</tbody>";
+}
+drawRace();
+
+// ---------------------------------------------------------------- rulebook
+(function () {
+  const R = D.rulebook, S = Object.fromEntries(R.stats.map(s => [s.name, s]));
+  const all = S["All trades"], pre = S["Before 2019"], post = S["2019 on"], bk = S["Taken by the 5-slot book"];
+  document.getElementById("rbIntro").innerHTML = `The rulebook from the Portfolio Engine project, tested on every stock in the universe from 2003 with its own thresholds unchanged: setups S1 (panic reclaim), S2 (driver reclaim), S3 (power day) and S4 (new high); filters F1 (driver off blocks a signal), F2 (a reclaim needs a panic or a live driver) and F3 (half size when two or more peers fired in 20 sessions); exits X1 (−15% stop), X2 (below the 50-day average and 25% off the peak), X3 (climax, then the first close below the 10-day average) and X5 (driver turns off during a climax). Full size with a named driver, half without. Signals are read at the close and traded at the next close. Without any capital limit the rules took <strong>${int(all.n)} trades</strong>, won ${pct(all.win, 0)} of them and made ${pct(all.mean)} on the average trade, a profit factor of <strong>${num(all.pf)}</strong>. The record before 2019, which the rulebook was not written on, is ${pre.n} trades at a profit factor of ${num(pre.pf)}; from 2019 it is ${int(post.n)} trades at ${num(post.pf)}. The five-slot book could take ${bk.n} of them (profit factor ${num(bk.pf)}).`;
+  const icon = v => v == null ? "unknown" : v ? "ON" : "OFF";
+  document.getElementById("drvNow").innerHTML = Object.keys(R.now).map(k => `<div><b>${k}</b><span class="pill ${R.now[k] == null ? "mid" : R.now[k] ? "good" : "bad"}">${icon(R.now[k])}</span> <span class="small">${R.breadth[k] == null ? "" : pct(R.breadth[k], 0) + " of names above their 50-day"}</span></div>`).join("");
+  const sm = R.states_monthly, keys = Object.keys(R.now);
+  Plotly.react("chDrivers", [{ type: "heatmap", x: sm.dates, y: keys, z: keys.map(k => sm[k]), zmin: 0, zmax: 1,
+    colorscale: [[0, css("--bad")], [0.5, css("--line")], [1, css("--good")]], showscale: false, hovertemplate: "%{y}, %{x}: on %{z:.0%} of days<extra></extra>" }],
+    layout({ margin: { l: 150, r: 10, t: 6, b: 30 }, yaxis: { color: css("--fg"), automargin: true, showgrid: false, fixedrange: true }, xaxis: { color: css("--muted"), showgrid: false, fixedrange: true },
+      shapes: [{ type: "rect", xref: "paper", yref: "y", x0: 0, x1: 1, y0: -0.5, y1: keys.length - 0.5, line: { color: css("--muted"), width: 1 } },
+        ...keys.slice(1).map((_, i) => ({ type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: i + 0.5, y1: i + 0.5, line: { color: css("--panel"), width: 3 } }))] }), CFG);
+  axisZoom("chDrivers", sm.dates);
+  const show = ["All trades", "Before 2019", "2019 on", "Taken by the 5-slot book", "S1", "S2", "S3", "S4", ...keys, "Biotech", "None"].filter(k => S[k]);
+  const nm = { S1: "S1 panic reclaim", S2: "S2 driver reclaim", S3: "S3 power day", S4: "S4 new high", None: "No named driver" };
+  let h = `<thead><tr><th>Trades</th><th class="n">Count</th><th class="n">Win rate</th><th class="n">Avg trade</th><th class="n">Profit factor</th></tr></thead><tbody>`;
+  for (const k of show) { const x = S[k]; h += `<tr><td>${nm[k] || k}</td><td class="n">${int(x.n)}</td><td class="n">${pct(x.win, 0)}</td><td class="n">${pct(x.mean)}</td><td class="n">${num(x.pf)}</td></tr>`; }
+  document.getElementById("tblRule").innerHTML = h + "</tbody>";
+  const op = R.open;
+  document.getElementById("rbNote").textContent = `Driver states: Bitcoin is BTC-USD against its 50-day average; the other three are an equal-weighted index of the driver's stock list against its own 50-day average (breadth is the share of the list above its 50-day). S5 (binary catalyst) needs event dates and cannot be tested on prices. A profit factor is gross gains over gross losses per trade, before costs. ${op.length ? `Open in the five-slot book on ${R.last_date}: ${op.map(o => `${o.ticker} (${o.setup}, since ${o.entry})`).join(", ")}.` : `The five-slot book holds no open position on ${R.last_date}.`}`;
+})();
+
+// ---------------------------------------------------------------- attribution
+(function () {
+  const a = D.mix.filter(r => r.group === "attr");
+  const names = [...new Set(a.map(r => r.name))].sort().filter(n => !n.startsWith("I"));
+  const wrap = n => n.split(" ").reduce((ls, w) => { const l = ls[ls.length - 1]; if (l && (l + " " + w).length <= 13) ls[ls.length - 1] = l + " " + w; else ls.push(w); return ls; }, []).join("<br>");
+  const full = names.map(n => a.find(r => r.name === n && r.period === "full").sharpe);
+  const hold = names.map(n => a.find(r => r.name === n && r.period === "holdout").sharpe);
+  const measure = names.map((_, i) => i === 0 ? "absolute" : "relative");
+  const y = full.map((v, i) => i === 0 ? v : v - full[i - 1]);
+  const tr = [{ type: "waterfall", x: names, y, measure, name: "Full-period Sharpe",
+    increasing: { marker: { color: css("--good") } }, decreasing: { marker: { color: css("--bad") } }, totals: { marker: { color: css("--accent") } },
+    connector: { line: { color: css("--line") } }, text: y.map((v, i) => i === 0 ? num(v) : sgn(v)), textposition: "outside", cliponaxis: false,
+    hovertemplate: "%{x}<br>%{y:+.2f}<extra></extra>" },
+    { type: "scatter", mode: "markers", x: names, y: hold, name: "Holdout Sharpe", marker: { color: css("--warn"), size: 10, symbol: "diamond" } }];
+  Plotly.react("chAttr", tr, layout({ yaxis: { title: { text: "Sharpe" }, gridcolor: css("--line"), color: css("--muted"), range: [0, Math.max(...full, ...hold) * 1.25] },
+    xaxis: { tickangle: 0, automargin: true, color: css("--muted"), tickfont: { size: 11 }, tickvals: names, ticktext: names.map(wrap) }, margin: { l: 56, r: 10, t: 16, b: 90 } }), CFG);
+})();
+
+// ---------------------------------------------------------------- credibility
+(function () {
+  const c = D.cred;
+  const tr = [
+    { name: "CurveCast bond forecasts", y: c.bonds, line: { color: css("--good"), width: 2 } },
+    { name: "Stock momentum", y: c.momentum, line: { color: css("--accent"), width: 2 } },
+    { name: "PairTrade sleeve", y: c.pairs, line: { color: css("--warn"), width: 2, dash: "dot" } },
+  ].map(t => Object.assign(t, { x: c.dates, type: "scatter", mode: "lines", line: Object.assign({ shape: "hv" }, t.line) }));
+  Plotly.react("chCred", tr, layout({ yaxis: { title: { text: "Credibility (0 to 1)" }, range: [-0.05, 1.05], gridcolor: css("--line"), color: css("--muted") } }), CFG);
+})();
+
+// ---------------------------------------------------------------- simulator
+const G = D.grid, simEls = ["Strat", "Profile", "Capital", "Risk", "Lev", "Years"].reduce((o, k) => (o[k] = document.getElementById("sim" + k), o), {});
+const capN = document.getElementById("simCapitalN"), riskN = document.getElementById("simRiskN");
+simEls.Strat.innerHTML = ST.map(s => `<option value="${s}">${SL[s]}</option>`).join("");
+simEls.Profile.innerHTML = AP.map(p => `<option value="${p}" ${p === "baseline" ? "selected" : ""}>${PR[p].label}</option>`).join("");
+// month t at a deployed size: return, worst intra-month point and invested share, interpolated on
+// log size across the ladder of accounts run through the daily engine (mirrors rpo.account.replay)
+function gridAt(g, dep, t) {
+  if (g.r.length === 1) return [g.r[0][t], g.low[0][t], g.inv[0][t]];
+  const pts = g.size.map((sz, i) => [Math.log10(Math.max(sz[t], 1)), i]).sort((a, b) => a[0] - b[0]);
+  const z = Math.log10(Math.max(dep, 1));
+  let j = 0; while (j < pts.length - 2 && pts[j + 1][0] < z) j++;
+  const [x0, i0] = pts[j], [x1, i1] = pts[j + 1];
+  const w = Math.min(1, Math.max(0, x1 > x0 ? (z - x0) / (x1 - x0) : 0));
+  return [g.r[i0][t] * (1 - w) + g.r[i1][t] * w, g.low[i0][t] * (1 - w) + g.low[i1][t] * w, g.inv[i0][t] * (1 - w) + g.inv[i1][t] * w];
+}
+// the account rules on monthly steps: cash at the bill rate, margin interest, forced sale where equity
+// first touches the maintenance level
+function replay(s, p, cap, share, lev, t0, n) {
+  const g = D.grid.strategies[s][p], x = share * lev, mr = D.accounts.margin_rate / 12, mt = D.accounts.maintenance, slip = PR[p].slippage;
+  const out = new Float64Array(n); let eq = cap, forced = 0;
+  for (let k = 0; k < n; k++) {
+    const t = t0 + k;
+    if (eq > 0) {
+      const [r, lo, inv] = gridAt(g, eq * x, t), rf = D.grid.rf[t] || 0;
+      const pos = x * inv * eq, cash = eq - pos, rate = cash >= 0 ? rf : mr, debt = -cash * (1 + rate);
+      const plo = inv > 1e-6 ? pos * (1 + lo / inv) : 0;
+      if (cash < 0 && plo - debt < mt * plo) { const pc = debt / (1 - mt); eq = pc * (1 - slip) - debt; forced++; }
+      else eq = eq + x * eq * (r - (1 - inv) * rf) + cash * rate;
+      if (eq < 1) eq = 0;
+    }
+    out[k] = eq;
+  }
+  return [out, forced];
+}
+function quant(a, q) { const s = Float64Array.from(a).sort(); const i = (s.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
+function simulate() {
+  const s = simEls.Strat.value, p = simEls.Profile.value, e = PR[p];
+  const cap = Math.max(1000, +capN.value || 100000);
+  const share = Math.min(1, Math.max(0.01, (+riskN.value || 50) / 100)), lev = +simEls.Lev.value, yrs = +simEls.Years.value;
+  document.getElementById("oYears").textContent = yrs + (yrs === 1 ? " year" : " years");
+  const n = G.months.length, [w, forced] = replay(s, p, cap, share, lev, 0, n), [w1] = replay(s, p, cap, share, 1, 0, n);
+  let pk = cap, dd = 0; for (const v of w) { pk = Math.max(pk, v); dd = Math.min(dd, pk > 0 ? v / pk - 1 : 0); }
+  const yrsAll = n / 12, fin = w[n - 1], cagr = fin > 0 ? (fin / cap) ** (1 / yrsAll) - 1 : -1;
+  const H = yrs * 12, hist = [];
+  for (let s0 = 0; s0 + H <= n; s0++) { const v = replay(s, p, cap, share, lev, s0, H)[0][H - 1]; hist.push(v > 0 ? (v / cap) ** (1 / yrs) - 1 : -1); }
+  const lossShare = hist.filter(v => v < 0).length / Math.max(hist.length, 1);
+  const tiles = [[money(fin), `${money(cap)} grown since ${G.months[0]}`], [pct(cagr), "return / yr"], [pct(dd), "worst drawdown (month-ends)"], [String(forced), "forced sales"],
+    [pct(share * lev, 0), "of capital exposed"], [pct(quant(hist, 0.5)), `median ${yrs}-year return / yr`], [pct(quant(hist, 0.05)), `bad ${yrs}-year case (5th pct)`], [pct(lossShare, 0), `chance of a loss over ${yrs} years`]];
+  document.getElementById("simTiles").innerHTML = tiles.map(([b, t]) => `<div class="tile"><b>${b}</b><span>${t}</span></div>`).join("");
+  const col = css(`--p-${p}`), ys = Array.from(w, v => v > 0 ? v : null), y1 = Array.from(w1, v => v > 0 ? v : null);
+  const vals = ys.concat(y1).filter(v => v), lo = Math.min(...vals), hi = Math.max(...vals);
+  Plotly.react("chSim", [
+    { x: G.months, y: ys, mode: "lines", line: { color: col, width: 2.4 }, name: lev > 1 ? `${lev}x leverage` : "Your settings", hovertemplate: "%{x}: $%{y:,.0f}<extra></extra>" },
+    ...(lev > 1 ? [{ x: G.months, y: y1, mode: "lines", line: { color: css("--muted"), width: 1.2, dash: "dot" }, name: "Same without leverage", hovertemplate: "%{x}: $%{y:,.0f}<extra></extra>" }] : []),
+  ], layout({ yaxis: { title: { text: "Account value ($)" }, type: "log", gridcolor: css("--line"), color: css("--muted"), ...moneyAxis("log", lo, hi) }, xaxis: { gridcolor: css("--line"), color: css("--muted") } }), CFG);
+  Plotly.react("chStarts", hist.length ? [{ type: "histogram", x: hist, marker: { color: col }, nbinsx: 30, hovertemplate: "%{x:.1%}: %{y} start months<extra></extra>" }] : [],
+    layout({ xaxis: { title: { text: hist.length ? `Return / yr over ${yrs} years, for every start month (${hist.length})` : "Holding period longer than the history" }, tickformat: ".0%", gridcolor: css("--line"), color: css("--muted") }, yaxis: { title: { text: "Start months" }, gridcolor: css("--line"), color: css("--muted") }, bargap: 0.05 }), CFG);
+  document.getElementById("simNote").textContent = `${SL[s]} in a ${e.label} account: ${profSpec(p)}. ${share * lev > 1 ? `You borrow ${pct(share * lev - 1, 0)} of your equity at ${pct(D.accounts.margin_rate, 0)} a year; with ${pct(share * lev, 0)} exposed, a fall of about ${pct(1 - (share * lev - 1) / ((1 - D.accounts.maintenance) * share * lev), 0)} in the positions within a month triggers the forced sale.` : "No borrowing, so no forced sale is possible; the uninvested part earns the T-bill rate."} This replay checks margin against each month's worst point and tracks the daily engine closely without leverage; after forced sales at 2x to 3x it can drift from it, because the daily engine rebuilds capped positions over several rebalances. The cards above and the app use the daily engine. Past returns: not a forecast.`;
+}
+function syncShare() { const a = PR[simEls.Profile.value].alloc; simEls.Risk.value = Math.round(a * 100); riskN.value = Math.round(a * 100); const c = PR[simEls.Profile.value].capital; capN.value = c; simEls.Capital.value = Math.min(9, Math.max(0, 1.5 * (Math.log10(c) - 3))); }
+simEls.Profile.addEventListener("input", () => { syncShare(); simulate(); });
+[simEls.Strat, simEls.Lev, simEls.Years].forEach(el => el.addEventListener("input", simulate));
+simEls.Capital.addEventListener("input", () => { capN.value = Math.round(10 ** (3 + +simEls.Capital.value / 1.5) / 1000) * 1000; simulate(); });
+capN.addEventListener("change", () => { simEls.Capital.value = Math.min(9, Math.max(0, 1.5 * (Math.log10(+capN.value || 1000) - 3))); simulate(); });
+simEls.Risk.addEventListener("input", () => { riskN.value = simEls.Risk.value; simulate(); });
+riskN.addEventListener("change", () => { simEls.Risk.value = Math.min(100, Math.max(5, +riskN.value)); simulate(); });
+syncShare();
+simulate();
+
+// ---------------------------------------------------------------- latest + drivers
+(function () {
+  const s = D.sectors;
+  const lab = s.names.map(n => n.replace(/ /g, "<br>"));
+  Plotly.react("chSector", [{ type: "bar", x: lab, y: s.w, marker: { color: css("--accent") }, text: s.w.map(v => pct(v, 0)), textposition: "outside", cliponaxis: false,
+    customdata: s.names, hovertemplate: "%{customdata}: %{y:.1%}<extra></extra>" }],
+    layout({ yaxis: { tickformat: ".0%", title: { text: "Share of the stock book" }, gridcolor: css("--line"), color: css("--muted"), range: [0, Math.max(...s.w) * 1.18] },
+      xaxis: { color: css("--fg"), tickfont: { size: 12 }, tickangle: 0, automargin: true }, margin: { l: 64, r: 10, t: 20, b: 70 }, bargap: 0.35 }), CFG);
+  let h = `<thead><tr><th>Ticker</th><th>Company</th><th>Driver</th><th class="n">Weight</th></tr></thead><tbody>`;
+  for (const x of D.latest.slice(0, 10)) h += `<tr><td><code>${x.ticker}</code></td><td>${(x.name || "").replace(/,? (Inc|Corporation|Corp|Ltd|plc|N\.V)\.?$/i, "")}</td><td>${x.driver || ""}</td><td class="n">${pct(x.weight)}</td></tr>`;
+  document.getElementById("tblLatest").innerHTML = h + `</tbody>`;
+  document.getElementById("latestNote").textContent = `Robust mean-variance book on forecast inputs, rebalanced ${M.last_rebalance}, ${D.n_names_latest} names. Drivers follow the Portfolio Engine's driver map; a stock on two lists counts under the first.`;
+})();
+
+// ---------------------------------------------------------------- caveats + footer
+(function () {
+  const b = D.pbo.book, q = D.pbo.profiles;
+  document.getElementById("caveats").innerHTML = `<ul>
+  <li><strong>Probability of backtest overfitting:</strong> ${pct(b.pbo, 0)} across the stock-book race (the in-sample winner's Sharpe drops from ${num(b.is_sharpe_best)} to ${num(b.oos_sharpe_best)} out of sample) and ${pct(q.pbo, 0)} across the twelve versions of the PortOpt portfolio (its three variants and the attribution steps).</li>
+  <li><strong>Hindsight in the universe:</strong> the 168 stocks were chosen in 2026, and several themes (AI servers, bitcoin miners, AI power, flash memory) are this cycle's winners. Every strategy that holds them looks better than it could have in real time, 1/N included, and the rulebook's driver lists carry the same bias. Comparisons between rules on the same names share it; absolute returns do not deserve the same trust. Only 75 names were investable for the optimizer at the first rebalance in 2003 (the rulebook needs only 120 days of history). APLS has no Yahoo history and is left out.</li>
+  <li><strong>Rulebook v2:</strong> thresholds are the rulebook's own and were not tuned here. Signals are read at the close and traded at the next close, a day later than the rulebook's own log, which trades at the signal close. S5 is not testable on prices, and a new trade needs a fresh trigger after an exit.</li>
+  <li><strong>Accounts:</strong> order caps use each day's dollar volume (the lower of that day's and its 20-day average), so liquidity is replayed, not assumed. An order that does not fit waits in cash until the next rebalance. The pairs sleeve has no volume data and is never capped. The page's simulator approximates the daily engine on monthly steps; the app runs the daily engine.</li>
+  <li><strong>Sibling forecasts</strong> are read from CurveCast (<code>${M.curvecast_sha.slice(0, 7)}</code>) and PairTrade (<code>${M.pairtrade_sha.slice(0, 7)}</code>) at pinned commits. Both are walk-forward outputs, but the pairs sleeve (ETF Kalman) was chosen after PairTrade's study had been run.</li>
+  <li>Settings were declared in <code>configs/default.toml</code> before the first run and the 2019+ holdout was not used to choose anything.</li></ul>`;
+  document.getElementById("foot").innerHTML = `Data: Yahoo Finance (prices, volumes, bitcoin), FRED (T-bill), CBOE (VIX), CurveCast and PairTrade (forecasts), the Portfolio Engine (universe, Rulebook v2, driver map, account profiles). ${M.n_rebalances} monthly rebalances, ${M.first_rebalance} to ${M.last_rebalance}. Research only, not investment advice.`;
+})();
+
+// redraw charts in the other theme when the viewer switches
+const mq = window.matchMedia("(prefers-color-scheme: dark)");
+const redraw = () => { drawEquity(); drawRace(); simulate(); };
+mq.addEventListener && mq.addEventListener("change", redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+ticker,weight,sector,name,price,dollar_volume
+ADP,0.02103,Other,"Automatic Data Processing, Inc.",319.43,581051181.0
+VLO,0.02025,Other,Valero Energy Corporation,329.39,1112698118.0
+CAH,0.01855,Other,"Cardinal Health, Inc.",282.86,411857947.0
+KEY,0.0183,Other,KeyCorp,20.5,304804499.0
+AMD,0.01801,AI server spending,"Advanced Micro Devices, Inc.",424.54,12592811790.0
+DELL,0.01787,AI server spending,Dell Technologies Inc.,316.96,3336683758.0
+DUK,0.01782,AI power demand,Duke Energy Corporation (Holding Company),131.91,477028547.0
+HUT,0.0176,Bitcoin,Hut 8 Corp.,52.46,358687187.0
+MU,0.01663,Flash-memory prices,"Micron Technology, Inc.",646.95,23867921719.0
+HPE,0.01611,AI server spending,Hewlett Packard Enterprise Company,42.76,1054504701.0
+EGY,0.01601,Other,"VAALCO Energy, Inc.",4.74,7426501.0
+ARWR,0.01594,Biotech,"Arrowhead Pharmaceuticals, Inc.",49.95,108402681.0
+GILD,0.01543,Other,"Gilead Sciences, Inc.",177.0,852084045.0
+EBAY,0.01499,Other,eBay Inc.,113.33,451276967.0
+CDNA,0.01451,Biotech,"CareDx, Inc.",77.16,76108529.0
+ONTO,0.01408,AI server spending,Onto Innovation Inc.,178.42,220897342.0
+IMVT,0.01377,Biotech,"Immunovant, Inc.",36.95,41277538.0
+WDC,0.0136,Flash-memory prices,Western Digital Corporation,292.11,2799473239.0
+MAR,0.01335,Other,Marriott International,421.01,529515767.0
+GM,0.01257,Other,General Motors Company,85.2,545455458.0
+PRAX,0.01226,Biotech,PRAX,359.64,130985565.0
+SLS,0.01212,Biotech,"SELLAS Life Sciences Group, Inc.",13.66,65024497.0
+WWW,0.0118,Other,"Wolverine World Wide, Inc.",25.99,17579096.0
+XERS,0.01176,Biotech,"Xeris Biopharma Holdings, Inc.",17.93,23124614.0
+STX,0.01147,Flash-memory prices,Seagate Technology Holdings PLC,509.66,3070926000.0
+LITE,0.01147,AI server spending,Lumentum Holdings Inc.,514.63,3761971731.0
+KRYS,0.0114,Biotech,KRYS,348.5,80029469.0
+VTRS,0.01126,Other,Viatris Inc.,20.2,151831706.0
+COHR,0.01118,AI server spending,Coherent Corp.,223.79,1857075634.0
+VRTX,0.01106,Biotech,Vertex Pharmaceuticals Incorporated,534.57,626681891.0
+RSG,0.01086,Other,"Republic Services, Inc.",253.26,332219229.0
+GD,0.01082,Other,General Dynamics Corporation,363.36,418630496.0
+AMGN,0.0107,Other,Amgen Inc.,474.08,1103869295.0
+APPS,0.01009,Other,"Digital Turbine, Inc.",6.64,28367768.0
+CRL,0.00985,Other,"Charles River Laboratories International, Inc.",337.39,283997747.0
+INCY,0.00969,Biotech,Incyte Corporation,122.63,180346310.0
+WDAY,0.00954,Other,"Workday, Inc.",181.93,420102853.0
+ARCT,0.00941,Other,ARCT,8.56,8116801.0
+ACAD,0.00931,Biotech,ACADIA Pharmaceuticals Inc.,18.35,35082759.0
+ZIM,0.0092,Other,ZIM Integrated Shipping Services Ltd.,30.62,37319839.0
+KEYS,0.0089,AI server spending,Keysight Technologies Inc.,278.74,397802350.0
+ADM,0.00886,Other,Archer-Daniels-Midland Company,67.82,244704301.0
+IOVA,0.0088,Biotech,"Iovance Biotherapeutics, Inc.",7.12,132625588.0
+WMB,0.00867,AI power demand,"Williams Companies, Inc. (The)",67.13,539592873.0
+RPRX,0.00838,Other,Royalty Pharma plc,70.86,194648876.0
+DAL,0.00828,Other,"Delta Air Lines, Inc.",84.82,507866835.0
+XYZ,0.00805,Bitcoin,"Block, Inc.",77.68,376870656.0
+BILL,0.0079,Other,"BILL Holdings, Inc.",61.73,75193010.0
+PYPL,0.0079,Bitcoin,"PayPal Holdings, Inc.",59.14,546350761.0
+WULF,0.00778,Bitcoin,TeraWulf Inc.,10.77,495604181.0
+LSCC,0.00731,AI server spending,Lattice Semiconductor Corporation,103.62,209706250.0
+CBOE,0.0073,Other,"Cboe Global Markets, Inc.",351.12,347679246.0
+PTCT,0.00728,Biotech,"PTC Therapeutics, Inc.",62.13,64797655.0
+NKTR,0.00708,Biotech,Nektar Therapeutics,32.62,36878932.0
+CVS,0.00699,Other,CVS Health Corporation,82.61,753181888.0
+CRDO,0.00666,AI server spending,Credo Technology Group Holding Ltd,115.57,1330880955.0
+AXSM,0.00665,Biotech,"Axsome Therapeutics, Inc.",147.91,136699454.0
+ADT,0.00652,Other,ADT Inc.,9.95,54433262.0
+BRZE,0.00645,Other,"Braze, Inc.",46.51,83902520.0
+NTLA,0.00643,Biotech,"Intellia Therapeutics, Inc.",10.32,52576705.0
+MDGL,0.00641,Biotech,MDGL,431.06,138060668.0
+HALO,0.00625,Biotech,"Halozyme Therapeutics, Inc.",94.8,214183317.0
+ESNT,0.00623,Other,ESNT,65.98,44040612.0
+HOOD,0.00622,Bitcoin,"Robinhood Markets, Inc.",67.92,1808663313.0
+PGNY,0.00622,Other,"Progyny, Inc.",36.41,28256209.0
+EXEL,0.00617,Biotech,"Exelixis, Inc.",67.61,133331883.0
+NVAX,0.00615,Biotech,"Novavax, Inc.",7.93,57609894.0
+ENTG,0.0061,AI server spending,"Entegris, Inc.",135.99,373575996.0
+REGN,0.0061,Biotech,REGN,992.14,561767051.0
+ABNB,0.00597,Other,"Airbnb, Inc.",179.16,662955136.0
+BALL,0.00592,Other,Ball Corporation,67.05,123292844.0
+CAPR,0.00583,Biotech,"Capricor Therapeutics, Inc.",1.88,24171261.0
+CDNS,0.00561,AI server spending,"Cadence Design Systems, Inc.",303.91,708354484.0
+HON,0.00561,Other,Honeywell International Inc.,228.48,560634075.0
+ALLE,0.0056,Other,Allegion plc,191.77,159548918.0
+CSTL,0.00553,Other,CSTL,32.88,12205524.0
+CRSP,0.00548,Biotech,CRISPR Therapeutics AG,42.37,75897688.0
+AAPL,0.00546,Other,Apple Inc.,358.54,13069820178.0
+SRPT,0.00542,Biotech,"Sarepta Therapeutics, Inc.",14.91,44619750.0
+BEAM,0.00542,Biotech,Beam Therapeutics Inc.,24.04,41988871.0
+PTC,0.00536,Other,PTC Inc.,196.85,298920103.0
+BDX,0.0053,Other,"Becton, Dickinson and Company",219.36,315327911.0
+LEN,0.00519,Other,Lennar Corporation,86.09,317564702.0
+ALKS,0.00518,Other,Alkermes plc,50.99,76804473.0
+RIOT,0.00516,Bitcoin,"Riot Platforms, Inc.",17.65,328866181.0
+VRT,0.00508,AI power demand,"Vertiv Holdings, LLC",178.71,1271790273.0
+FLGT,0.00473,Other,FLGT,23.48,6786476.0
+TGTX,0.00457,Biotech,"TG Therapeutics, Inc.",69.46,95613254.0
+NTAP,0.00455,Flash-memory prices,"NetApp, Inc.",172.67,381408335.0
+ORLY,0.00454,Other,"O'Reilly Automotive, Inc.",96.28,510770420.0
+NTNX,0.00453,AI server spending,"Nutanix, Inc.",46.5,158147909.0
+NBIX,0.00443,Biotech,"Neurocrine Biosciences, Inc.",165.18,188867741.0
+HQY,0.00438,Other,HQY,96.79,73491485.0
+ASAN,0.00437,Other,"Asana, Inc.",9.98,51226558.0
+VRNS,0.00435,Other,"Varonis Systems, Inc.",49.6,107815908.0
+KEEL,0.00429,Bitcoin,KEEL,1.41,72522619.0
+NEE,0.00423,AI power demand,"NextEra Energy, Inc.",84.95,950950829.0
+GNRC,0.00419,AI power demand,Generac Holdings Inc.,219.17,208060650.0
+GEO,0.00418,Other,Geo Group Inc (The) REIT,30.83,71715104.0
+APLD,0.0041,Bitcoin,Applied Digital Corporation,12.99,413692013.0
+MRNA,0.00404,Biotech,"Moderna, Inc.",228.64,2751667457.0
+FLEX,0.00388,AI server spending,Flex Ltd.,69.77,383426391.0
+RCKT,0.00383,Biotech,RCKT,2.5,4450160.0
+CHPT,0.0038,Other,"ChargePoint Holdings, Inc.",8.96,8550702.0
+BJ,0.00356,Other,"BJ's Wholesale Club Holdings, Inc.",100.51,172770366.0
+HLT,0.00352,Other,Hilton Worldwide Holdings Inc.,369.94,544265601.0
+ITRI,0.00336,Other,ITRI,103.08,49622135.0
+TSCO,0.00334,Other,Tractor Supply Company,40.01,343371529.0
+BEN,0.00333,Other,"Franklin Templeton, Inc.",34.18,119513468.0
+MSTR,0.00329,Bitcoin,Strategy Inc,81.62,2572193222.0
+BMRN,0.00327,Biotech,BioMarin Pharmaceutical Inc.,67.95,131625750.0
+VKTX,0.00325,Biotech,"Viking Therapeutics, Inc.",31.41,114077318.0
+BNTX,0.00311,Biotech,BNTX,88.65,93770301.0
+LRN,0.00303,Other,"Stride, Inc.",81.08,57444108.0
+KO,0.00288,Other,Coca-Cola Company (The),97.4,1530011159.0
+CIFR,0.00282,Bitcoin,Cipher Digital Inc.,5.68,445008367.0
+META,0.0025,Other,"Meta Platforms, Inc.",628.96,11829111064.0
+CLSK,0.00242,Bitcoin,"CleanSpark, Inc.",5.15,164520922.0
+SNPS,0.00235,AI server spending,"Synopsys, Inc.",420.07,817835041.0
+CYTK,0.00234,Other,"Cytokinetics, Incorporated",60.51,115498001.0
+BMBL,0.00233,Other,Bumble Inc.,5.99,8606269.0
+PG,0.0022,Other,Procter & Gamble Company (The),172.86,1310256522.0
+LEGN,0.00218,Biotech,LEGN,18.11,43021119.0
+MOS,0.00216,Other,Mosaic Company (The),21.04,189494767.0
+IREN,0.00198,Bitcoin,IREN Limited,13.61,1504216721.0
+APTV,0.00188,Other,Aptiv PLC,38.09,138112719.0
+CSX,0.00161,Other,CSX Corporation,51.38,487816702.0
+CLS,0.00159,AI server spending,"Celestica, Inc.",203.24,765770041.0
+ALNY,0.00155,Biotech,"Alnylam Pharmaceuticals, Inc.",162.7,365108726.0
+QCOM,0.00152,AI server spending,QUALCOMM Incorporated,179.27,1986346934.0
+GERN,0.00134,Biotech,GERN,0.95,12135961.0
+SGRY,0.00129,Other,"Surgery Partners, Inc.",26.75,36273159.0
+HIVE,0.00128,Bitcoin,HIVE,1.33,25522200.0
+COIN,0.00123,Bitcoin,"Coinbase Global, Inc.",107.04,1271813128.0
+ANET,0.00116,AI server spending,"Arista Networks, Inc.",174.73,1065596364.0
+CPT,0.00091,Other,CPT,98.95,90605768.0
+BIIB,0.0009,Biotech,Biogen Inc.,264.2,263268360.0
+CORZ,0.00085,Bitcoin,"Core Scientific, Inc.",11.36,191391087.0
+IONS,0.00085,Biotech,"Ionis Pharmaceuticals, Inc.",29.16,129989376.0
+HUN,0.00072,Other,Huntsman Corporation,9.48,20967485.0
+CHTR,0.00066,Other,"Charter Communications, Inc.",153.87,346228027.0
+ALT,0.00065,Biotech,ALT,1.54,8432270.0
+MARA,0.00045,Bitcoin,"MARA Holdings, Inc.",5.59,314175392.0
+CSCO,0.00021,AI server spending,"Cisco Systems, Inc.",97.04,1855396381.0
+SMCI,0.00019,AI server spending,"Super Micro Computer, Inc.",23.76,1230575600.0
+P,0.00016,Flash-memory prices,"Everpure, Inc.",101.46,378844840.0
