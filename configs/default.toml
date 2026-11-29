@@ -92,7 +92,7 @@ robust_kappa = 1.0             # scales the conformal radius (fixed, not tuned)
 dro_radius = 0.005             # Wasserstein radius for DRO-CVaR in daily-return units (fixed, not tuned)
 cvar_alpha = 0.95
 
-# The PortOpt portfolio (stock book + Treasuries + pairs sleeve + cash): target volatility,
+# The FoliOpt portfolio (stock book + Treasuries + pairs sleeve + cash): target volatility,
 # gross cap, sleeve caps and drawdown brake. How much of an account goes into it, and with what
 # leverage, is set by the Portfolio Engine profiles in src/rpo/account.py, not here.
 [profiles.portfolio]

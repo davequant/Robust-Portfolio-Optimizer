@@ -16,7 +16,7 @@ from rpo.config import load_config
 from rpo.webpage import render_page
 
 ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title="PortOpt", page_icon="📈", layout="wide")
+st.set_page_config(page_title="FoliOpt", page_icon="📈", layout="wide")
 cfg = load_config(ROOT / "configs" / "default.toml")
 
 

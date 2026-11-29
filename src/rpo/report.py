@@ -16,10 +16,10 @@ RULE_LABEL = {
     "rulebook": "Rulebook v2 (5 slots)", "rulebook_opt": "Rulebook + optimizer", "robust_mv_f1": "Robust MV + driver filter",
 }
 # groups of the top-level mix (one portfolio; the account profiles live in account.PROFILES)
-PROFILE_LABEL = {"portfolio": "PortOpt portfolio"}
+PROFILE_LABEL = {"portfolio": "FoliOpt portfolio"}
 ACCOUNT_LABEL = {"conservative": "Conservative", "baseline": "Retail Baseline", "aggressive": "Aggressive",
                  "hedge_fund": "Hedge-Fund Level"}
-STRATEGY_LABEL = {"portfolio": "PortOpt portfolio", "book": "Robust stock book", "rulebook": "Rulebook v2",
+STRATEGY_LABEL = {"portfolio": "FoliOpt portfolio", "book": "Robust stock book", "rulebook": "Rulebook v2",
                   "rulebook_opt": "Rulebook + optimizer", "equal": "1/N stocks", "spy": "S&P 500 (SPY)"}
 NAME_LABEL = {"flagship": "Forecast-aware (flagship)", "historical": "Same optimizer, historical inputs",
               "naive": "Naive risk targeting (1/N + inverse-vol)"}
@@ -218,7 +218,7 @@ def write_report(cfg: Config) -> None:
         "- Stock book: long-only, fully invested, 3% cap per stock, 5 bp per side on turnover. Convex rules charge the same cost in their objective.",
         "- Inputs: *historical* = Ledoit-Wolf covariance of the last year and historical means; *forecast* = VIX-HAR market risk (VolFore's model) and pooled-HAR stock risk in a single-index covariance, plus 12-1 momentum views whose weight is earned from their own Fama-MacBeth record (zero when momentum has not been working).",
         "- Rulebook v2 (Portfolio Engine project): setups S1-S4, filters F1-F3, exits X1-X3 and X5 on the four drivers, checked at the close and traded at the next close; the book holds five slots (full size = one slot, half size = half a slot).",
-        f"- PortOpt portfolio: stock book + IEF (CurveCast 7-year forecasts, commit `{meta['curvecast_sha'][:7]}`) + PairTrade's ETF Kalman sleeve at 4x (commit `{meta['pairtrade_sha'][:7]}`) + cash, at 10% target volatility.",
+        f"- FoliOpt portfolio: stock book + IEF (CurveCast 7-year forecasts, commit `{meta['curvecast_sha'][:7]}`) + PairTrade's ETF Kalman sleeve at 4x (commit `{meta['pairtrade_sha'][:7]}`) + cash, at 10% target volatility.",
         "- Accounts: each strategy is traded day by day under the Portfolio Engine profiles (share of capital invested, order caps, share of daily volume, slippage, $1 fee, whole shares, 8% margin, forced sale below 25% maintenance).",
         "- Tests: stationary block bootstrap (21-day blocks) for Sharpe differences, deflated Sharpe across every variant, probability of backtest overfitting (CSCV, 16 blocks).",
         "",
@@ -238,11 +238,11 @@ def write_report(cfg: Config) -> None:
         "",
         md_table(rulebook_table(o)),
         "",
-        "## The PortOpt portfolio, full period",
+        "## The FoliOpt portfolio, full period",
         "",
         md_table(profile_table(o, "full")),
         "",
-        "## The PortOpt portfolio, holdout only",
+        "## The FoliOpt portfolio, holdout only",
         "",
         md_table(profile_table(o, "holdout")),
         "",
@@ -261,7 +261,7 @@ def write_report(cfg: Config) -> None:
         "## Overfitting checks",
         "",
         f"- Stock-book race ({len(o['race'][(o['race'].period == 'full') & o['race'].cost_in_objective & (o['race']['mode'] != 'forecast risk only')])} variants): probability of backtest overfitting {pb['pbo']:.0%}; the in-sample winner's average Sharpe falls from {pb['is_sharpe_best']:.2f} in-sample to {pb['oos_sharpe_best']:.2f} out-of-sample.",
-        f"- PortOpt portfolio, every version ({len(o['mix'][(o['mix'].group.isin([*PROFILE_LABEL, 'attr'])) & (o['mix'].period == 'full')])} variants): probability of backtest overfitting {pp['pbo']:.0%} (in-sample best {pp['is_sharpe_best']:.2f}, out-of-sample {pp['oos_sharpe_best']:.2f}).",
+        f"- FoliOpt portfolio, every version ({len(o['mix'][(o['mix'].group.isin([*PROFILE_LABEL, 'attr'])) & (o['mix'].period == 'full')])} variants): probability of backtest overfitting {pp['pbo']:.0%} (in-sample best {pp['is_sharpe_best']:.2f}, out-of-sample {pp['oos_sharpe_best']:.2f}).",
         "",
         "## Allocation at the latest rebalance",
         "",

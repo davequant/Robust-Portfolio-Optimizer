@@ -1,6 +1,6 @@
-[![PortOpt: a forecast-aware robust optimizer for 168 US stocks](docs/images/portopt-banner.png)](https://portopt.streamlit.app/)
+[![FoliOpt: a forecast-aware robust optimizer for 168 US stocks](docs/images/foliopt-banner.png)](https://foliopt.streamlit.app/)
 
-# Robust Portfolio Optimizer (PortOpt)
+# Robust Portfolio Optimizer (FoliOpt)
 
 A forecast-aware robust optimizer for the 168 US stocks of the Portfolio
 Engine. Allocation rules, from 1/N to distributionally robust CVaR, race each
@@ -14,7 +14,7 @@ under the Portfolio Engine's **four account profiles** (Conservative, Retail
 Baseline, Aggressive, Hedge-Fund Level): share of capital invested, leverage,
 order caps, slippage, fees, whole shares, margin interest and forced sales.
 
-**Live app: [portopt.streamlit.app](https://portopt.streamlit.app/)**
+**Live app: [foliopt.streamlit.app](https://foliopt.streamlit.app/)**
 ([tour below](#app-tour))
 
 > **Backtested results are not a guarantee of future performance.** Everything
@@ -99,7 +99,7 @@ first run. 2019 onward is a holdout that was never used to choose anything.
 All figures are after costs. The full tables are in
 [reports/RESULTS.md](reports/RESULTS.md).
 
-**The PortOpt portfolio** (stock book, Treasuries, pairs sleeve and cash at a
+**The FoliOpt portfolio** (stock book, Treasuries, pairs sleeve and cash at a
 10% volatility target)
 
 | Portfolio | Return / yr | Volatility | Sharpe | Worst drawdown | Holdout Sharpe |
@@ -114,7 +114,7 @@ All figures are after costs. The full tables are in
 
 | Strategy | Conservative ($100k) | Retail Baseline ($100k) | Aggressive ($100k) | Hedge-Fund Level ($100M) |
 |---|---|---|---|---|
-| PortOpt portfolio | $256k (4.0% / yr) | $453k (6.6%) | $1.24M (11.2%) | $1.80B (12.9%) |
+| FoliOpt portfolio | $256k (4.0% / yr) | $453k (6.6%) | $1.24M (11.2%) | $1.80B (12.9%) |
 | Robust stock book | $458k (6.6%) | $1.47M (12.0%) | $9.44M (21.1%) | $14.3B (23.2%) |
 | Rulebook v2 | $405k (6.1%) | $1.08M (10.5%) | $4.45M (17.3%) | $6.50B (19.2%) |
 | Rulebook + optimizer | $315k (4.9%) | $696k (8.5%) | $1.88M (13.1%) | $3.46B (16.1%) |
@@ -146,7 +146,7 @@ What the numbers say:
   sales on the fully invested books (12 on 1/N and on the robust book).
 - **Overfitting checks:** the probability of backtest overfitting is 27%
   across the 20 stock-book variants, and 81% across the 12 versions of the
-  PortOpt portfolio (its three variants and the attribution steps): picking
+  FoliOpt portfolio (its three variants and the attribution steps): picking
   the best-looking version in-sample does not pay out of sample.
 
 ## App tour
@@ -196,7 +196,7 @@ visibility**).
    - **Repository:** `davequant/Robust-Portfolio-Optimizer`
    - **Branch:** `main`
    - **Main file path:** `streamlit_app.py`
-   - **App URL:** `portopt`
+   - **App URL:** `foliopt`
 4. Open **Advanced settings** and choose a Python version: 3.11 to 3.14 all
    work (CI tests 3.11 and 3.14). No secrets are needed.
 5. Click **Deploy**. The first build takes about five minutes.
@@ -291,7 +291,7 @@ at half size, takes S1 first when slots are short, and lets positions drift.
 ## The account profiles
 
 The profiles are the Portfolio Engine's, one list. Retail Baseline invests 50%
-of capital in PortOpt (the Engine itself uses 100%), a choice made for this
+of capital in FoliOpt (the Engine itself uses 100%), a choice made for this
 project.
 
 | Profile | Capital invested | Order cap | Share of daily volume per order | Slippage per side | Fee per order | Shares | Default capital |
@@ -339,7 +339,7 @@ src/rpo/            the package
   views.py          credibility (Mincer-Zarnowitz, Fama-MacBeth), momentum
   allocators.py     the nine stock-book rules
   book.py           walk-forward stock book
-  portfolio.py      top-level mix (the PortOpt portfolio)
+  portfolio.py      top-level mix (the FoliOpt portfolio)
   rulebook.py       Rulebook v2: drivers, setups, filters, exits, the slot book
   account.py        daily account engine with the four profiles, monthly replay
   stats.py          Sharpe tests, deflated Sharpe, PBO
@@ -360,7 +360,7 @@ tests/                  offline unit tests
   including 1/N, and the rulebook's driver lists carry the same bias.
   Comparisons between rules on the same names share it.
 - **Small, insignificant edges.** No result beats its simple benchmark at the
-  5% level over the full period. Treat the PortOpt portfolio as a disciplined
+  5% level over the full period. Treat the FoliOpt portfolio as a disciplined
   way to hold these stocks, not as proven alpha.
 - **Rulebook timing.** Trades happen at the close after the signal, one day
   later than the rulebook's own log. S5 is not tested.

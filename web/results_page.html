@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PortOpt</title>
+<title>FoliOpt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -121,7 +121,7 @@ code { font-family: var(--mono); font-size: .9em }
 <div class="wrap">
 <header>
   <span class="eyebrow" id="eyebrow">Robust Portfolio Optimizer</span>
-  <h1><span class="brand">PortOpt</span>: a forecast-aware robust optimizer for US stocks</h1>
+  <h1><span class="brand">FoliOpt</span>: a forecast-aware robust optimizer for US stocks</h1>
   <p class="lead">Allocation rules raced on the 168 US stocks of the Portfolio Engine universe, including the Engine's own Rulebook v2 and its four drivers. The optimizer is fed either by history or by the forecasts from the sibling projects (VolFore's volatility model, CurveCast's bond forecasts, PairTrade's pairs sleeve), and every forecast is trusted only as much as its own out-of-sample record has earned. Each strategy is then traded day by day under the Portfolio Engine's four account profiles.</p>
 </header>
 
@@ -153,7 +153,7 @@ code { font-family: var(--mono); font-size: .9em }
 
 <section>
   <h2>Does feeding the optimizer forecasts help?</h2>
-  <p>The cleanest test in the study. The PortOpt portfolio (stock book, Treasuries, pairs sleeve and cash at a 10% volatility target) is built three ways. <strong>Forecast-aware</strong> is the real portfolio: the optimizer fed the forecasts. <strong>Historical inputs</strong> is the identical optimizer, constraints and costs fed only past averages and past covariances, so any gap between the two is what the forecasts are worth. <strong>Naive risk targeting</strong> skips the optimizer: equal weights in the stocks and inverse-volatility weights across the sleeves at the same risk level, the rule of thumb any optimizer has to beat. Bars show the Sharpe ratio difference with a 95% block-bootstrap interval.</p>
+  <p>The cleanest test in the study. The FoliOpt portfolio (stock book, Treasuries, pairs sleeve and cash at a 10% volatility target) is built three ways. <strong>Forecast-aware</strong> is the real portfolio: the optimizer fed the forecasts. <strong>Historical inputs</strong> is the identical optimizer, constraints and costs fed only past averages and past covariances, so any gap between the two is what the forecasts are worth. <strong>Naive risk targeting</strong> skips the optimizer: equal weights in the stocks and inverse-volatility weights across the sleeves at the same risk level, the rule of thumb any optimizer has to beat. Bars show the Sharpe ratio difference with a 95% block-bootstrap interval.</p>
   <div class="panel"><div id="chDiff" class="chart short"></div></div>
   <div class="controls"><div class="seg" id="segPeriod" role="group" aria-label="Period"><button aria-pressed="true" data-v="full">Full period</button><button aria-pressed="false" data-v="dev">Development</button><button aria-pressed="false" data-v="holdout">Holdout</button></div></div>
   <div class="tablewrap"><table id="tblProfiles"></table></div>
@@ -178,7 +178,7 @@ code { font-family: var(--mono); font-size: .9em }
 
 <section>
   <h2>What each layer adds</h2>
-  <p>The PortOpt portfolio built up one change at a time, from a plain 60/40 portfolio to the flagship. Each bar is the change in full-period Sharpe from the step before; the marker shows the holdout Sharpe of each step.</p>
+  <p>The FoliOpt portfolio built up one change at a time, from a plain 60/40 portfolio to the flagship. Each bar is the change in full-period Sharpe from the step before; the marker shows the holdout Sharpe of each step.</p>
   <div class="panel"><div id="chAttr" class="chart"></div></div>
 </section>
 
@@ -328,7 +328,7 @@ document.getElementById("eyebrow").textContent = `Robust Portfolio Optimizer · 
   const rb = rf.find(r => r.rule === "rulebook"), ro = rf.find(r => r.rule === "rulebook_opt"), eq = rf.find(r => r.rule === "equal");
   const a1 = acct("portfolio", "baseline", 1), r1 = acct("rulebook", "baseline", 1), r2 = acct("rulebook", "baseline", 2), a3 = acct("rulebook", "aggressive", 3);
   const st = D.rulebook.stats[0];
-  document.getElementById("verdict").innerHTML = `<p><strong>Verdict.</strong> After costs the PortOpt portfolio earned ${pct(f.cagr)} a year at ${pct(f.vol)} volatility (Sharpe ${num(f.sharpe)}, worst drawdown ${pct(f.max_dd)}), against a Sharpe of ${num(s6.sharpe)} for a 60/40 mix of the same stocks. Feeding the optimizer forecasts instead of history adds ${sgn(f.sr_diff_vs_hist)} Sharpe over the full period (p ${num(f.p_hist)}) and ${sgn(fh.sr_diff_vs_hist)} in the 2019+ holdout: helpful, not proven. Rulebook v2 holds up on prices: ${int(st.n)} trades since 2003 with a profit factor of ${num(st.pf)}, and as a five-slot book a net Sharpe of ${num(rb.sharpe)} against ${num(eq.sharpe)} for 1/N (${sgn(rb.diff)}, p ${num(rb.p)}). Sizing its picks with the optimizer gives ${num(ro.sharpe)} at ${pct(ro.vol)} volatility instead of ${pct(rb.vol)}. In a Retail Baseline account of $100,000 the PortOpt portfolio grew to ${money(a1.final)}, the rulebook to ${money(r1.final)} unlevered and ${money(r2.final)} at 2x, and leverage cuts both ways: the rulebook in an Aggressive account at 3x hit ${a3.forced_sales} forced sale${a3.forced_sales === 1 ? "" : "s"} and a ${pct(a3.max_dd, 0)} drawdown. The 168 names were picked with hindsight, so absolute returns are flattered for every strategy here; the comparisons between rules are the fair part.</p>`;
+  document.getElementById("verdict").innerHTML = `<p><strong>Verdict.</strong> After costs the FoliOpt portfolio earned ${pct(f.cagr)} a year at ${pct(f.vol)} volatility (Sharpe ${num(f.sharpe)}, worst drawdown ${pct(f.max_dd)}), against a Sharpe of ${num(s6.sharpe)} for a 60/40 mix of the same stocks. Feeding the optimizer forecasts instead of history adds ${sgn(f.sr_diff_vs_hist)} Sharpe over the full period (p ${num(f.p_hist)}) and ${sgn(fh.sr_diff_vs_hist)} in the 2019+ holdout: helpful, not proven. Rulebook v2 holds up on prices: ${int(st.n)} trades since 2003 with a profit factor of ${num(st.pf)}, and as a five-slot book a net Sharpe of ${num(rb.sharpe)} against ${num(eq.sharpe)} for 1/N (${sgn(rb.diff)}, p ${num(rb.p)}). Sizing its picks with the optimizer gives ${num(ro.sharpe)} at ${pct(ro.vol)} volatility instead of ${pct(rb.vol)}. In a Retail Baseline account of $100,000 the FoliOpt portfolio grew to ${money(a1.final)}, the rulebook to ${money(r1.final)} unlevered and ${money(r2.final)} at 2x, and leverage cuts both ways: the rulebook in an Aggressive account at 3x hit ${a3.forced_sales} forced sale${a3.forced_sales === 1 ? "" : "s"} and a ${pct(a3.max_dd, 0)} drawdown. The 168 names were picked with hindsight, so absolute returns are flattered for every strategy here; the comparisons between rules are the fair part.</p>`;
 })();
 
 // ---------------------------------------------------------------- cards
@@ -382,7 +382,7 @@ function drawEquity() {
     annotations: [{ x: h0, y: 1, xref: "x", yref: "paper", text: "holdout", showarrow: false, xanchor: "left", yanchor: "top", font: { color: css("--muted"), size: 11 } }] }), CFG);
   const stat = s => { const v = vals[s], f = v[v.length - 1], c = PR[curP].capital, yrs = v.length / 12; let pk = c, dd = 0; for (const w of v) { pk = Math.max(pk, w); dd = Math.min(dd, pk > 0 ? w / pk - 1 : 0); }
     return `${money(f)} (${pct(f > 0 ? (f / c) ** (1 / yrs) - 1 : -1)} a year, worst month-end drawdown ${pct(dd)})`; };
-  document.getElementById("eqNote").textContent = `${PR[curP].label}${curL > 1 ? ` at ${curL}x` : ""}, ${money(PR[curP].capital)} from ${x[0]}: the PortOpt portfolio ends at ${stat("portfolio")}, Rulebook v2 at ${stat("rulebook")}. ${daily ? "From 2003 the curves are the daily account engine's own runs." : "A later start opens a new account that year, replayed month by month like the simulator below."} An account that is wiped out leaves the chart.`;
+  document.getElementById("eqNote").textContent = `${PR[curP].label}${curL > 1 ? ` at ${curL}x` : ""}, ${money(PR[curP].capital)} from ${x[0]}: the FoliOpt portfolio ends at ${stat("portfolio")}, Rulebook v2 at ${stat("rulebook")}. ${daily ? "From 2003 the curves are the daily account engine's own runs." : "A later start opens a new account that year, replayed month by month like the simulator below."} An account that is wiped out leaves the chart.`;
 }
 drawEquity();
 
@@ -579,7 +579,7 @@ simulate();
 (function () {
   const b = D.pbo.book, q = D.pbo.profiles;
   document.getElementById("caveats").innerHTML = `<ul>
-  <li><strong>Probability of backtest overfitting:</strong> ${pct(b.pbo, 0)} across the stock-book race (the in-sample winner's Sharpe drops from ${num(b.is_sharpe_best)} to ${num(b.oos_sharpe_best)} out of sample) and ${pct(q.pbo, 0)} across the twelve versions of the PortOpt portfolio (its three variants and the attribution steps).</li>
+  <li><strong>Probability of backtest overfitting:</strong> ${pct(b.pbo, 0)} across the stock-book race (the in-sample winner's Sharpe drops from ${num(b.is_sharpe_best)} to ${num(b.oos_sharpe_best)} out of sample) and ${pct(q.pbo, 0)} across the twelve versions of the FoliOpt portfolio (its three variants and the attribution steps).</li>
   <li><strong>Hindsight in the universe:</strong> the 168 stocks were chosen in 2026, and several themes (AI servers, bitcoin miners, AI power, flash memory) are this cycle's winners. Every strategy that holds them looks better than it could have in real time, 1/N included, and the rulebook's driver lists carry the same bias. Comparisons between rules on the same names share it; absolute returns do not deserve the same trust. Only 75 names were investable for the optimizer at the first rebalance in 2003 (the rulebook needs only 120 days of history). APLS has no Yahoo history and is left out.</li>
   <li><strong>Rulebook v2:</strong> thresholds are the rulebook's own and were not tuned here. Signals are read at the close and traded at the next close, a day later than the rulebook's own log, which trades at the signal close. S5 is not testable on prices, and a new trade needs a fresh trigger after an exit.</li>
   <li><strong>Accounts:</strong> order caps use each day's dollar volume (the lower of that day's and its 20-day average), so liquidity is replayed, not assumed. An order that does not fit waits in cash until the next rebalance. The pairs sleeve has no volume data and is never capped. The page's simulator approximates the daily engine on monthly steps; the app runs the daily engine.</li>

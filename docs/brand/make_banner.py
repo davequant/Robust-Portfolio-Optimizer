@@ -1,4 +1,4 @@
-"""Generator for the PortOpt README banner (docs/images/portopt-banner.png).
+"""Generator for the FoliOpt README banner (docs/images/foliopt-banner.png).
 
 Writes ``banner_<option>.html`` next to this script: an inline-SVG drawing on the left plus the
 wordmark on the right, in the same layout and fonts (Inter, JetBrains Mono) as the VolFore,
@@ -14,7 +14,7 @@ Render at 2x with Playwright, for example (Node)::
     node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();\
 const p=await b.newPage({viewport:{width:1600,height:480},deviceScaleFactor:2});\
 await p.goto('file://'+require('path').resolve('docs/brand/banner_a.html'));await p.waitForTimeout(500);\
-await p.screenshot({path:'docs/images/portopt-banner.png'});await b.close()})()"
+await p.screenshot({path:'docs/images/foliopt-banner.png'});await b.close()})()"
 """
 import math
 import random
@@ -129,7 +129,7 @@ svg{{position:absolute;left:0;top:0}}
 .tag{{position:absolute;left:728px;top:318px;color:#8fa3c8;font:500 24px "JetBrains Mono",monospace}}
 </style></head><body><div class="wrap"><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}">{GRAD}
 {"".join(svg)}</svg>
-<div class="word"><span class="a">Port</span><span class="b">Opt</span></div><div class="rule"></div>
+<div class="word"><span class="a">Foli</span><span class="b">Opt</span></div><div class="rule"></div>
 <div class="tag">Forecast-aware robust portfolio optimization</div></div></body></html>'''
 
 
