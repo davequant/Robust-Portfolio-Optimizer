@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rpo"
 version = "0.1.0"
-description = "PortOpt: a forecast-aware robust optimizer for US stocks. Allocation rules and the Portfolio Engine Rulebook v2 raced on historical vs forecast inputs, traded day by day under four account profiles, on free data."
+description = "FoliOpt: a forecast-aware robust optimizer for US stocks. Allocation rules and the Portfolio Engine Rulebook v2 raced on historical vs forecast inputs, traded day by day under four account profiles, on free data."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

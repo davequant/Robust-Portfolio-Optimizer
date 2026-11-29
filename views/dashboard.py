@@ -46,7 +46,7 @@ def load_reports():
 weights, latest, trades, grid = load_reports()
 universe = pd.read_csv(ROOT / "configs" / f"universe_{cfg['data']['universe']}.csv")
 
-st.title("PortOpt dashboard")
+st.title("FoliOpt dashboard")
 tab1, tab2, tab3 = st.tabs(["Today's allocation", "Allocation Lab", "Account simulator"])
 
 # ----------------------------------------------------------------------------- today's allocation
@@ -55,7 +55,7 @@ with tab1:
     last = w.iloc[-1]
     c1, c2 = st.columns([1, 2])
     with c1:
-        st.markdown(f"**PortOpt portfolio at the {w.index[-1].date()} rebalance**")
+        st.markdown(f"**FoliOpt portfolio at the {w.index[-1].date()} rebalance**")
         rows = [(SLEEVE[k][0], last[k]) for k in SLEEVE]
         st.dataframe(pd.DataFrame(rows, columns=["Sleeve", "Weight"]).style.format({"Weight": "{:.1%}"}),
                      hide_index=True, use_container_width=True)

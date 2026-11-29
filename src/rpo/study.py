@@ -1,4 +1,4 @@
-"""The full study: stock-book race (with Rulebook v2), the PortOpt portfolio, attribution,
+"""The full study: stock-book race (with Rulebook v2), the FoliOpt portfolio, attribution,
 overfitting checks, and account backtests under the Portfolio Engine profiles.
 
 Outputs (all under reports/):
@@ -7,9 +7,9 @@ Outputs (all under reports/):
 - book_turnover.csv       turnover at each rebalance, per rule
 - book_race.csv           summary per rule, full / development / holdout
 - book_costs.csv          net Sharpe of every rule across the cost sweep
-- mix_returns.csv.gz      daily returns of every portfolio (PortOpt variants, attribution steps, baselines)
+- mix_returns.csv.gz      daily returns of every portfolio (FoliOpt variants, attribution steps, baselines)
 - mix_summary.csv         summary per portfolio and period, with Sharpe-difference tests
-- mix_weights_portfolio.csv  sleeve weights at each rebalance of the PortOpt portfolio
+- mix_weights_portfolio.csv  sleeve weights at each rebalance of the FoliOpt portfolio
 - rulebook_trades.csv     every Rulebook v2 trade (signal, entry, exit, reason, return) and whether the book took it
 - rulebook_drivers.csv    daily driver states and breadth
 - account_summary.csv     account backtests: strategy x profile x leverage at the default capital
@@ -45,7 +45,7 @@ PERIODS = ("full", "dev", "holdout")
 PROFILES = ["portfolio"]
 MODE_LABEL = {"hist": "historical", "forecast": "forecast", "fcrisk": "forecast risk only"}
 # strategies run through the account engine: label, as shown on the page and in the app
-STRATEGIES = {"portfolio": "PortOpt portfolio", "book": "Robust stock book", "rulebook": "Rulebook v2",
+STRATEGIES = {"portfolio": "FoliOpt portfolio", "book": "Robust stock book", "rulebook": "Rulebook v2",
               "rulebook_opt": "Rulebook + optimizer", "equal": "1/N stocks", "spy": "S&P 500 (SPY)"}
 
 
